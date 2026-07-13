@@ -1,0 +1,8 @@
+active_provider: deepseek
+deepseek_api_key: ''
+deepseek_model: deepseek-chat
+deepseek_base_url: https://api.deepseek.com/v1
+xinghuo_api_key: ''
+xinghuo_api_secret: ''
+xinghuo_model: spark-lite
+xinghuo_base_url: https://spark-api-open.xf-yun.com/v1

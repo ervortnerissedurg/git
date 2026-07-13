@@ -1,0 +1,196 @@
+#inkstone-rag-button {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 9998;
+  border: 1px solid rgba(23, 23, 23, 0.16);
+  border-radius: 999px;
+  background: #171717;
+  color: #fff;
+  padding: 12px 18px;
+  font: 700 14px "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+}
+
+#inkstone-rag-button[data-count]:after {
+  content: attr(data-count);
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  margin-left: 8px;
+  border-radius: 999px;
+  background: #2d5a3f;
+  color: #fff;
+  font-size: 12px;
+}
+
+#inkstone-rag-panel {
+  position: fixed;
+  right: 22px;
+  bottom: 78px;
+  z-index: 9999;
+  width: min(440px, calc(100vw - 32px));
+  max-height: min(680px, calc(100vh - 100px));
+  overflow: auto;
+  border: 1px solid #e7e5e2;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.98);
+  color: #171717;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.2);
+  font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  display: none;
+}
+
+#inkstone-rag-panel.open {
+  display: block;
+}
+
+.inkstone-rag-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 18px 12px;
+  border-bottom: 1px solid #f0efed;
+}
+
+.inkstone-rag-head h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.inkstone-rag-close {
+  border: 0;
+  background: #f5f4f1;
+  border-radius: 8px;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+}
+
+.inkstone-rag-body {
+  padding: 16px 18px 18px;
+}
+
+.inkstone-rag-muted {
+  color: #6f6f6f;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.inkstone-rag-upload {
+  border: 1px dashed #bbb6ae;
+  border-radius: 12px;
+  background: #fafaf9;
+  padding: 14px;
+  margin: 12px 0;
+}
+
+.inkstone-rag-upload input {
+  width: 100%;
+}
+
+.inkstone-rag-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.inkstone-rag-action {
+  border: 1px solid #e7e5e2;
+  border-radius: 8px;
+  background: #fff;
+  color: #171717;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.inkstone-rag-action.primary {
+  background: #171717;
+  color: #fff;
+}
+
+.inkstone-rag-action.danger {
+  color: #8b2c2c;
+}
+
+.inkstone-rag-switches {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.inkstone-rag-switches label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #e7e5e2;
+  border-radius: 10px;
+  background: #fff;
+  padding: 9px 10px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.inkstone-rag-file {
+  border: 1px solid #e7e5e2;
+  border-radius: 10px;
+  background: #fff;
+  padding: 10px;
+  margin-top: 8px;
+}
+
+.inkstone-rag-file-main {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.inkstone-rag-file-name {
+  font-weight: 800;
+  word-break: break-all;
+}
+
+.inkstone-rag-file-meta {
+  margin-top: 4px;
+  color: #777;
+  font-size: 12px;
+}
+
+.inkstone-rag-status {
+  margin-top: 10px;
+  border-radius: 10px;
+  background: #f5f4f1;
+  padding: 10px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.inkstone-rag-status.error {
+  background: #fdf5f5;
+  color: #8b2c2c;
+}
+
+@media (max-width: 560px) {
+  #inkstone-rag-button {
+    right: 14px;
+    bottom: 14px;
+  }
+
+  #inkstone-rag-panel {
+    right: 14px;
+    bottom: 66px;
+  }
+
+  .inkstone-rag-switches {
+    grid-template-columns: 1fr;
+  }
+}

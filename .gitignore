@@ -1,0 +1,37 @@
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+.build-venv/
+runtime/
+
+# Build outputs
+/build/
+/dist/
+*.log
+
+# Local user data generated at runtime
+data/profile.json
+data/knowledge_base/
+data/config.local.yaml
+
+# Secrets and local machine config
+.env
+.env.*
+*.key
+*.pem
+
+# Frontend dependencies if source is restored later
+frontend/node_modules/
+frontend/.vite/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

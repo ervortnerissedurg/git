@@ -1,0 +1,2108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>砚台 · 个性化学习智能体</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>
+mermaid.initialize({startOnLoad:false,theme:'dark',securityLevel:'loose'});
+marked.setOptions({breaks:true,gfm:true});
+</script>
+<style>
+/* ═══════════════════════════════════════════════════════════
+   CYBER·GLASS — Quantum Glassmorphism
+   电光青 · 霓虹紫 · 琥珀金 · 深空黑
+   ═══════════════════════════════════════════════════════════ */
+
+:root {
+  /* Depth Layers */
+  --space-black: #03050b;
+  --void-deep: #070a16;
+  --void: #0b0f1e;
+  --surface-1: #101428;
+  --surface-2: #151a32;
+  --surface-3: #1b2140;
+
+  /* Neon Accent: Cyan */
+  --cyan: #00d4ff;
+  --cyan-deep: #009fc7;
+  --cyan-light: #7ae9ff;
+  --cyan-glow: rgba(0,212,255,0.18);
+  --cyan-strong: rgba(0,212,255,0.35);
+
+  /* Neon Accent: Violet */
+  --violet: #7b5cff;
+  --violet-deep: #5a3fd4;
+  --violet-light: #b09eff;
+  --violet-glow: rgba(123,92,255,0.18);
+
+  /* Warm Accent: Amber */
+  --amber: #f09c40;
+  --amber-deep: #c77a28;
+  --amber-light: #f5c580;
+  --amber-glow: rgba(240,156,64,0.18);
+
+  /* Functional */
+  --emerald: #00e676;
+  --emerald-glow: rgba(0,230,118,0.18);
+  --coral: #ff3d5a;
+  --coral-glow: rgba(255,61,90,0.18);
+
+  /* Glass Panel */
+  --glass-bg: rgba(16,20,40,0.55);
+  --glass-bg-hover: rgba(21,26,50,0.7);
+  --glass-border: rgba(255,255,255,0.06);
+  --glass-border-hover: rgba(255,255,255,0.12);
+
+  /* Text Hierarchy */
+  --text-primary: #e9ebf2;
+  --text-secondary: #9ca0b4;
+  --text-muted: #5d6174;
+  --text-dim: #393d4d;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-2xl: 28px;
+
+  /* Typography */
+  --font-display: "Noto Serif SC", "SimSun", serif;
+  --font-ui: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-data: "Rajdhani", "Noto Sans SC", sans-serif;
+
+  /* Easing */
+  --ease-out: cubic-bezier(0.16,1,0.3,1);
+  --ease-in-out: cubic-bezier(0.65,0,0.35,1);
+  --ease-spring: cubic-bezier(0.34,1.56,0.64,1);
+  --dur-fast: 0.18s;
+  --dur: 0.3s;
+  --dur-slow: 0.5s;
+}
+
+/* ═══════════ RESET ═══════════ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden}
+body{
+  font-family:var(--font-ui);
+  font-size:14px;
+  color:var(--text-secondary);
+  background:var(--space-black);
+  display:flex;
+  -webkit-font-smoothing:antialiased;
+  letter-spacing:0.01em;
+}
+
+/* ── Tech Grid Background ── */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    /* grid lines */
+    repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(0,212,255,0.015) 39px, rgba(0,212,255,0.015) 40px),
+    repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(0,212,255,0.015) 39px, rgba(0,212,255,0.015) 40px),
+    /* ambient glows */
+    radial-gradient(ellipse 50% 50% at 30% 20%, rgba(0,212,255,0.04) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 75% 70%, rgba(123,92,255,0.04) 0%, transparent 60%),
+    radial-gradient(ellipse 30% 30% at 50% 10%, rgba(240,156,64,0.03) 0%, transparent 50%);
+}
+
+/* ── Animated scan line (subtle) ── */
+body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;
+  background:repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px);
+  opacity:0.5;
+}
+
+/* ═══════════ SCROLLBAR ═══════════ */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.06);border-radius:4px}
+::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,0.12)}
+::selection{background:rgba(0,212,255,0.25);color:var(--cyan-light)}
+
+/* ═══════════ NAVIGATION ═══════════ */
+nav{
+  width:260px;flex-shrink:0;position:relative;z-index:1;
+  background:linear-gradient(180deg, rgba(11,15,30,0.95), rgba(7,10,22,0.98));
+  border-right:1px solid var(--glass-border);
+  display:flex;flex-direction:column;
+  backdrop-filter:blur(24px);
+}
+
+/* ── Brand ── */
+nav .brand{
+  padding:36px 24px 30px;
+  border-bottom:1px solid var(--glass-border);
+  position:relative;
+}
+nav .brand::after{
+  content:'';position:absolute;bottom:-1px;left:24px;right:24px;
+  height:1px;
+  background:linear-gradient(90deg, transparent, rgba(0,212,255,0.4), rgba(123,92,255,0.4), transparent);
+}
+nav .brand .wordmark{
+  font-family:var(--font-display);
+  font-size:24px;font-weight:900;color:var(--text-primary);
+  letter-spacing:0.06em;
+  display:flex;align-items:center;gap:10px;
+}
+nav .brand .wordmark .seal{
+  width:42px;height:42px;
+  background:linear-gradient(135deg, var(--cyan) 0%, var(--violet) 100%);
+  border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-size:22px;color:var(--space-black);font-weight:900;
+  flex-shrink:0;
+  box-shadow:0 0 20px var(--cyan-glow), 0 0 40px rgba(0,212,255,0.1);
+  position:relative;
+}
+nav .brand .wordmark .seal::after{
+  content:'';position:absolute;inset:-2px;border-radius:12px;
+  border:1px solid rgba(0,212,255,0.3);pointer-events:none;
+  animation:sealPulse 3s ease-in-out infinite;
+}
+@keyframes sealPulse{
+  0%,100%{border-color:rgba(0,212,255,0.3);box-shadow:0 0 8px rgba(0,212,255,0.1)}
+  50%{border-color:rgba(123,92,255,0.5);box-shadow:0 0 16px rgba(123,92,255,0.2)}
+}
+nav .brand .subtitle{
+  font-size:11px;color:var(--text-muted);margin-top:10px;
+  font-family:var(--font-data);letter-spacing:0.12em;text-transform:uppercase;
+  font-weight:600;
+  display:flex;align-items:center;gap:8px;
+}
+nav .brand .subtitle::before{
+  content:'';display:inline-block;width:24px;height:1px;
+  background:linear-gradient(90deg, var(--cyan), transparent);
+}
+
+/* ── Nav Links ── */
+nav .nav-links{
+  flex:1;padding:14px 12px;display:flex;flex-direction:column;gap:2px;
+  overflow-y:auto;
+}
+nav .nav-links a{
+  display:flex;align-items:center;gap:10px;
+  padding:12px 16px;border-radius:var(--radius);
+  font-size:13px;font-weight:500;color:var(--text-muted);
+  text-decoration:none;transition:all var(--dur) var(--ease-out);
+  position:relative;cursor:pointer;white-space:nowrap;
+  letter-spacing:0.02em;border:1px solid transparent;
+}
+nav .nav-links a .nav-icon{
+  width:22px;height:22px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0.45;transition:all var(--dur) var(--ease-out);
+}
+nav .nav-links a .nav-icon svg{width:20px;height:20px}
+nav .nav-links a:hover{
+  background:rgba(0,212,255,0.05);
+  color:var(--text-primary);
+  border-color:rgba(0,212,255,0.1);
+}
+nav .nav-links a:hover .nav-icon{opacity:0.8}
+nav .nav-links a.active{
+  background:linear-gradient(135deg, rgba(0,212,255,0.1), rgba(123,92,255,0.06));
+  color:var(--cyan-light);font-weight:600;
+  border-color:rgba(0,212,255,0.25);
+  box-shadow:0 0 20px rgba(0,212,255,0.08), inset 0 0 20px rgba(0,212,255,0.03);
+}
+nav .nav-links a.active .nav-icon{opacity:1}
+nav .nav-links a.active .nav-icon svg{
+  filter:drop-shadow(0 0 6px rgba(0,212,255,0.5));
+}
+nav .nav-links a.active::before{
+  content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);
+  width:2px;height:22px;
+  background:linear-gradient(180deg, var(--cyan), var(--violet));
+  border-radius:0 2px 2px 0;
+  box-shadow:0 0 10px var(--cyan-glow);
+}
+nav .nav-links .nav-divider{
+  border-top:1px solid var(--glass-border);
+  margin:10px 12px;
+}
+
+/* ── Nav Footer ── */
+nav .nav-footer{
+  padding:16px;border-top:1px solid var(--glass-border);
+}
+nav .nav-footer .conn-status{
+  display:flex;align-items:center;gap:8px;
+  font-size:12px;color:var(--text-muted);padding:10px 14px;
+  border-radius:var(--radius);background:rgba(255,255,255,0.03);
+  border:1px solid var(--glass-border);
+}
+nav .nav-footer .conn-status .dot{
+  width:7px;height:7px;border-radius:50%;background:var(--text-dim);flex-shrink:0;
+  transition:all var(--dur) var(--ease-out);
+}
+nav .nav-footer .conn-status .dot.online{
+  background:var(--emerald);
+  box-shadow:0 0 10px var(--emerald-glow), 0 0 4px var(--emerald);
+  animation:dotPulse 2s ease-in-out infinite;
+}
+@keyframes dotPulse{
+  0%,100%{box-shadow:0 0 10px var(--emerald-glow),0 0 4px var(--emerald)}
+  50%{box-shadow:0 0 18px rgba(0,230,118,0.5),0 0 8px var(--emerald)}
+}
+
+/* ═══════════ MAIN ═══════════ */
+main{flex:1;display:flex;flex-direction:column;overflow:hidden;position:relative;z-index:1}
+
+/* ── Toolbar ── */
+.toolbar{
+  background:linear-gradient(180deg, rgba(11,15,30,0.95), rgba(11,15,30,0.85));
+  border-bottom:1px solid var(--glass-border);
+  padding:14px 32px;display:flex;align-items:center;gap:12px;
+  flex-shrink:0;backdrop-filter:blur(16px);
+}
+.toolbar .spacer{flex:1}
+.toolbar select,.toolbar input{
+  font-family:var(--font-ui);font-size:13px;
+  padding:10px 16px;border:1px solid var(--glass-border);
+  border-radius:var(--radius-sm);background:var(--surface-1);
+  color:var(--text-primary);outline:none;
+  transition:all var(--dur-fast) var(--ease-out);
+}
+.toolbar select:hover,.toolbar input:hover{border-color:rgba(255,255,255,0.12)}
+.toolbar select:focus,.toolbar input:focus{
+  border-color:var(--cyan);
+  box-shadow:0 0 0 3px var(--cyan-glow);
+}
+.toolbar input[type=password]{
+  width:240px;font-family:"SF Mono","Consolas",monospace;letter-spacing:0.06em;
+}
+.toolbar input[type=password]::placeholder{letter-spacing:0}
+.toolbar button{
+  font-family:var(--font-ui);font-size:13px;font-weight:600;
+  padding:10px 20px;border-radius:var(--radius-sm);cursor:pointer;
+  border:none;transition:all var(--dur) var(--ease-out);
+  letter-spacing:0.03em;
+}
+.btn-connect{
+  background:linear-gradient(135deg, var(--cyan) 0%, var(--cyan-deep) 100%);
+  color:var(--space-black);font-weight:700;
+  box-shadow:0 2px 16px var(--cyan-glow);
+}
+.btn-connect:hover{
+  box-shadow:0 4px 24px var(--cyan-strong);
+  transform:translateY(-1px);
+}
+.btn-connect:active{transform:translateY(0)}
+
+/* ── Content Panels ── */
+.content{flex:1;overflow-y:auto;padding:44px 52px}
+.panel{display:none;animation:panelReveal 0.45s var(--ease-out)}
+.panel.active{display:block}
+@keyframes panelReveal{
+  from{opacity:0;transform:translateY(14px);filter:blur(6px)}
+  to{opacity:1;transform:translateY(0);filter:blur(0)}
+}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes slideIn{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:translateX(0)}}
+@keyframes borderGlow{
+  0%,100%{border-color:rgba(0,212,255,0.25)}
+  50%{border-color:rgba(123,92,255,0.4)}
+}
+
+/* ═══════════ TYPOGRAPHY ═══════════ */
+.panel-header{margin-bottom:36px}
+.panel-header h1{
+  font-family:var(--font-data);font-size:30px;font-weight:700;
+  color:var(--text-primary);letter-spacing:0.04em;line-height:1.2;
+  position:relative;display:inline-block;text-transform:uppercase;
+}
+.panel-header h1::after{
+  content:'';position:absolute;bottom:-10px;left:0;width:56px;height:2px;
+  background:linear-gradient(90deg, var(--cyan), var(--violet), transparent);
+  border-radius:1px;
+}
+.panel-header p{
+  font-size:14px;color:var(--text-muted);margin-top:18px;line-height:1.6;
+  max-width:580px;
+}
+
+/* ═══════════ CARDS ═══════════ */
+.card{
+  background:var(--glass-bg);
+  border:1px solid var(--glass-border);
+  border-radius:var(--radius-2xl);padding:32px;margin-bottom:18px;
+  transition:all var(--dur) var(--ease-out);
+  position:relative;overflow:hidden;
+  backdrop-filter:blur(12px);
+}
+.card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg, transparent, rgba(0,212,255,0.4), rgba(123,92,255,0.4), transparent);
+  opacity:0;transition:opacity var(--dur) var(--ease-out);
+}
+.card:hover::before{opacity:1}
+.card:hover{
+  border-color:var(--glass-border-hover);
+  box-shadow:0 8px 40px rgba(0,0,0,0.4), 0 0 0 1px rgba(0,212,255,0.06);
+  transform:translateY(-2px);
+}
+.card-header{
+  font-family:var(--font-data);font-size:18px;font-weight:600;
+  color:var(--text-primary);margin-bottom:20px;
+  display:flex;align-items:center;gap:10px;
+  letter-spacing:0.03em;text-transform:uppercase;
+}
+.card-subheader{
+  font-size:13px;color:var(--text-muted);margin-bottom:16px;
+  display:flex;align-items:center;gap:6px;
+}
+
+/* ═══════════ BUTTONS ═══════════ */
+.btn{
+  display:inline-flex;align-items:center;gap:7px;
+  font-family:var(--font-data);font-weight:600;cursor:pointer;
+  border:none;outline:none;transition:all var(--dur) var(--ease-out);
+  border-radius:var(--radius);letter-spacing:0.04em;
+}
+.btn-primary{
+  background:linear-gradient(135deg, var(--cyan) 0%, var(--cyan-deep) 100%);
+  color:var(--space-black);font-size:14px;font-weight:700;
+  padding:12px 26px;
+  box-shadow:0 2px 16px var(--cyan-glow);
+  position:relative;overflow:hidden;
+}
+.btn-primary::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.25) 50%, transparent 60%);
+  background-size:200% 100%;
+  animation:shimmer 3s ease-in-out infinite;
+}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+.btn-primary:hover{
+  box-shadow:0 6px 28px var(--cyan-strong);
+  transform:translateY(-2px);
+}
+.btn-primary:active{transform:translateY(0)}
+.btn-primary:disabled{
+  background:var(--surface-3);color:var(--text-dim);
+  cursor:not-allowed;box-shadow:none;transform:none;
+}
+.btn-primary:disabled::after{display:none}
+.btn-large{padding:16px 40px;font-size:16px;border-radius:var(--radius-xl)}
+.btn-outline{
+  background:transparent;color:var(--text-secondary);font-size:13px;
+  border:1px solid var(--glass-border);padding:10px 20px;
+}
+.btn-outline:hover{
+  border-color:var(--cyan);
+  color:var(--cyan-light);
+  background:rgba(0,212,255,0.06);
+  box-shadow:0 0 16px var(--cyan-glow);
+}
+.btn-sm{padding:8px 16px;font-size:12px}
+.btn-jade{
+  background:linear-gradient(135deg, var(--emerald) 0%, #00b85c 100%);
+  color:var(--space-black);font-weight:700;
+  box-shadow:0 2px 12px var(--emerald-glow);
+}
+.btn-jade:hover{box-shadow:0 4px 20px rgba(0,230,118,0.35)}
+
+/* ═══════════ CHAT ═══════════ */
+.chat-container{
+  border:1px solid var(--glass-border);
+  border-radius:var(--radius-2xl);overflow:hidden;
+  background:var(--glass-bg);
+  margin-bottom:16px;
+  backdrop-filter:blur(12px);
+}
+.chat-messages{height:520px;overflow-y:auto;padding:28px}
+.chat-messages.tall{height:620px}
+.chat-msg{display:flex;gap:12px;margin:16px 0;align-items:flex-start;animation:fadeSlide 0.3s var(--ease-out)}
+.chat-msg.user{flex-direction:row-reverse}
+.chat-avatar{
+  width:38px;height:38px;border-radius:var(--radius-sm);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--space-black);
+  font-weight:700;position:relative;
+}
+.chat-msg.user .chat-avatar{
+  background:linear-gradient(135deg, var(--violet), var(--violet-deep));
+  box-shadow:0 2px 12px var(--violet-glow);
+}
+.chat-msg.bot .chat-avatar{
+  background:linear-gradient(135deg, var(--cyan), var(--cyan-deep));
+  box-shadow:0 2px 12px var(--cyan-glow);
+}
+.chat-bubble{
+  max-width:72%;padding:16px 20px;border-radius:var(--radius-lg);
+  font-size:14px;line-height:1.8;word-break:break-word;
+}
+.chat-msg.user .chat-bubble{
+  background:rgba(123,92,255,0.1);color:var(--text-primary);
+  border-bottom-right-radius:4px;
+  border:1px solid rgba(123,92,255,0.2);
+}
+.chat-msg.bot .chat-bubble{
+  background:rgba(255,255,255,0.03);color:var(--text-secondary);
+  border-bottom-left-radius:4px;
+  border:1px solid var(--glass-border);
+}
+.chat-bubble .md{font-size:14px}
+.chat-bubble .md h2{font-size:1rem;margin:10px 0 6px}
+.chat-bubble .md h3{font-size:0.95rem;margin:8px 0 4px}
+.chat-bubble .md p{margin:8px 0}
+.chat-bubble .md pre{font-size:12px;padding:16px;border-radius:var(--radius)}
+.chat-input-row{
+  display:flex;gap:10px;padding:18px 28px;
+  border-top:1px solid var(--glass-border);
+  background:rgba(0,0,0,0.2);
+}
+.chat-input-row input{
+  flex:1;padding:13px 20px;border:1px solid var(--glass-border);
+  border-radius:var(--radius);font-family:var(--font-ui);font-size:14px;
+  background:var(--surface-1);color:var(--text-primary);outline:none;
+  transition:all var(--dur-fast) var(--ease-out);
+}
+.chat-input-row input:focus{
+  border-color:var(--cyan);
+  box-shadow:0 0 0 3px var(--cyan-glow);
+}
+.chat-input-row input::placeholder{color:var(--text-dim)}
+
+/* ═══════════ STATS ═══════════ */
+.stats-row{display:flex;gap:16px;margin-bottom:28px;flex-wrap:wrap}
+.stat-badge{
+  background:var(--glass-bg);border:1px solid var(--glass-border);
+  border-radius:var(--radius-xl);padding:22px 28px;
+  text-align:center;min-width:110px;
+  backdrop-filter:blur(12px);
+  transition:all var(--dur) var(--ease-out);
+}
+.stat-badge:hover{
+  border-color:rgba(0,212,255,0.3);
+  box-shadow:0 4px 20px var(--cyan-glow);
+}
+.stat-badge .stat-num{
+  font-family:var(--font-data);font-size:28px;font-weight:700;
+  background:linear-gradient(135deg, var(--cyan-light), var(--cyan));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.stat-badge .stat-lbl{font-size:11px;color:var(--text-muted);margin-top:6px;letter-spacing:0.06em;text-transform:uppercase;font-family:var(--font-data);font-weight:600}
+.stats-mini{display:flex;gap:10px;flex-wrap:wrap}
+.stat-mini{
+  flex:1;min-width:90px;
+  background:var(--surface-1);border:1px solid var(--glass-border);
+  border-radius:var(--radius-sm);padding:14px 16px;text-align:center;
+}
+.stat-mini .sm-num{
+  font-family:var(--font-data);font-size:20px;font-weight:700;
+  color:var(--cyan-light);
+}
+.stat-mini .sm-lbl{font-size:10px;color:var(--text-muted);margin-top:4px;text-transform:uppercase}
+
+/* ═══════════ MARKDOWN ═══════════ */
+.md{font-size:15px;line-height:2;color:var(--text-secondary)}
+.md h1{
+  font-family:var(--font-data);font-size:1.5em;color:var(--text-primary);
+  margin:8px 0 20px;padding-bottom:14px;
+  border-bottom:1px solid var(--glass-border);
+  letter-spacing:0.03em;
+}
+.md h2{
+  font-family:var(--font-data);font-size:1.2em;
+  color:var(--cyan-light);margin:30px 0 14px;
+  padding-left:14px;border-left:3px solid var(--cyan);
+  letter-spacing:0.03em;
+}
+.md h3{font-family:var(--font-data);font-size:1.08em;color:var(--text-primary);margin:22px 0 12px}
+.md h4{font-family:var(--font-data);font-size:0.98em;color:var(--text-primary);margin:18px 0 10px}
+.md p{margin:14px 0}
+.md strong{color:var(--text-primary);font-weight:700}
+.md a{color:var(--cyan-light);text-decoration:none;font-weight:500;transition:color var(--dur-fast)}
+.md a:hover{color:var(--cyan)}
+.md pre{
+  background:var(--surface-1);border:1px solid var(--glass-border);
+  border-radius:var(--radius);padding:20px;overflow-x:auto;
+  font-size:13px;line-height:1.7;margin:16px 0;
+}
+.md code{
+  font-family:"SF Mono","Cascadia Code","Consolas",monospace;font-size:0.9em;
+  background:rgba(0,212,255,0.08);padding:2px 8px;border-radius:4px;
+  color:var(--cyan-light);
+}
+.md pre code{background:transparent;padding:0;color:var(--text-secondary)}
+.md blockquote{
+  border-left:3px solid var(--cyan);
+  padding:14px 20px;margin:18px 0;
+  background:rgba(0,212,255,0.04);
+  border-radius:0 var(--radius) var(--radius) 0;
+  color:var(--text-muted);
+}
+.md table{border-collapse:collapse;width:100%;margin:18px 0}
+.md th,.md td{border:1px solid var(--glass-border);padding:14px 20px;text-align:left;font-size:14px}
+.md th{background:var(--surface-1);font-family:var(--font-data);font-weight:600;color:var(--text-primary);text-transform:uppercase;letter-spacing:0.03em}
+.md ul,.md ol{padding-left:24px;margin:12px 0}
+.md li{margin:8px 0;line-height:1.8}
+.md li::marker{color:var(--cyan)}
+.md hr{border:none;border-top:1px solid var(--glass-border);margin:28px 0}
+.md img{max-width:100%;border-radius:var(--radius)}
+.md .mermaid{
+  text-align:center;margin:20px 0;padding:24px;
+  background:var(--surface-1);border-radius:var(--radius);
+  border:1px solid var(--glass-border);
+}
+
+/* ═══════════ CONTENT GENERATION ═══════════ */
+.gen-layout{display:flex;gap:32px}
+.gen-sidebar{width:300px;flex-shrink:0;display:flex;flex-direction:column;gap:16px}
+.gen-sidebar label{
+  font-size:11px;font-weight:600;color:var(--text-muted);
+  letter-spacing:0.08em;text-transform:uppercase;font-family:var(--font-data);
+}
+.gen-sidebar select,.gen-sidebar input{
+  padding:12px 16px;border:1px solid var(--glass-border);
+  border-radius:var(--radius);font-family:var(--font-ui);font-size:14px;
+  background:var(--surface-1);color:var(--text-primary);
+  outline:none;transition:all var(--dur-fast) var(--ease-out);
+}
+.gen-sidebar select:focus,.gen-sidebar input:focus{
+  border-color:var(--cyan);
+  box-shadow:0 0 0 3px var(--cyan-glow);
+}
+.gen-sidebar input[type=range]{
+  -webkit-appearance:none;height:4px;
+  background:linear-gradient(90deg, var(--surface-3), var(--glass-border));
+  border-radius:2px;padding:0;border:none;margin:4px 0;
+}
+.gen-sidebar input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:24px;height:24px;
+  background:linear-gradient(135deg, var(--cyan-light), var(--cyan));
+  border-radius:50%;cursor:pointer;
+  border:2px solid var(--space-black);
+  box-shadow:0 2px 12px var(--cyan-glow);
+  transition:all var(--dur-fast) var(--ease-out);
+}
+.gen-sidebar input[type=range]::-webkit-slider-thumb:hover{
+  box-shadow:0 4px 20px var(--cyan-strong);transform:scale(1.15);
+}
+.gen-result{flex:1;min-height:540px}
+.gen-result.card{position:relative}
+
+/* ═══════════ ASSESSMENT ═══════════ */
+.assess-layout{display:flex;gap:32px}
+.assess-form{flex:1;display:flex;flex-direction:column;gap:16px}
+.assess-form label{font-size:11px;font-weight:600;color:var(--text-muted);letter-spacing:0.08em;text-transform:uppercase;font-family:var(--font-data)}
+.assess-form textarea,.assess-form input{
+  padding:16px 18px;border:1px solid var(--glass-border);
+  border-radius:var(--radius);font-family:var(--font-ui);font-size:14px;
+  background:var(--surface-1);color:var(--text-primary);
+  outline:none;transition:all var(--dur-fast) var(--ease-out);resize:none;
+}
+.assess-form textarea:focus,.assess-form input:focus{
+  border-color:var(--cyan);
+  box-shadow:0 0 0 3px var(--cyan-glow);
+}
+.assess-form textarea{height:90px;line-height:1.7}
+.assess-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.assess-actions input{width:80px;text-align:center}
+.assess-result{flex:1}
+
+/* ═══════════ STATUS TAGS ═══════════ */
+.status-tag{
+  display:inline-flex;align-items:center;gap:7px;padding:8px 16px;
+  border-radius:20px;font-size:12px;font-weight:500;
+}
+.status-tag.online{
+  background:rgba(0,230,118,0.08);
+  color:var(--emerald);
+  border:1px solid rgba(0,230,118,0.2);
+}
+.status-tag.offline{
+  background:rgba(255,255,255,0.02);
+  color:var(--text-muted);
+  border:1px solid var(--glass-border);
+}
+.status-dot{width:7px;height:7px;border-radius:50%}
+.status-dot.online{background:var(--emerald);box-shadow:0 0 8px var(--emerald)}
+.status-dot.offline{background:var(--text-dim)}
+
+/* ═══════════ LOADING ═══════════ */
+.loading{text-align:center;padding:56px 20px;color:var(--text-muted);font-size:14px}
+.ink-spinner{
+  display:inline-block;width:24px;height:24px;
+  border:2px solid var(--glass-border);
+  border-top-color:var(--cyan);border-radius:50%;
+  animation:spin 0.7s linear infinite;
+  margin-right:10px;vertical-align:middle;
+  box-shadow:0 0 12px var(--cyan-glow);
+}
+
+/* ═══════════ EMPTY STATE ═══════════ */
+.empty-state{text-align:center;padding:72px 48px}
+.empty-state .empty-icon{font-size:56px;margin-bottom:24px;display:block;opacity:0.7}
+.empty-state h3{
+  font-family:var(--font-data);font-size:24px;color:var(--text-primary);margin-bottom:12px;
+  font-weight:600;text-transform:uppercase;letter-spacing:0.04em;
+}
+.empty-state p{
+  font-size:14px;color:var(--text-muted);max-width:440px;
+  margin:0 auto 32px;line-height:1.8;
+}
+.empty-state .steps{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:28px}
+.empty-state .step{
+  background:var(--surface-1);border:1px solid var(--glass-border);
+  border-radius:var(--radius-lg);padding:18px 24px;text-align:center;
+  transition:all var(--dur) var(--ease-out);
+  min-width:110px;
+}
+.empty-state .step:hover{
+  border-color:rgba(0,212,255,0.3);
+  box-shadow:0 4px 20px var(--cyan-glow);
+}
+.empty-state .step .step-num{
+  font-family:var(--font-data);font-size:28px;font-weight:700;
+  background:linear-gradient(135deg, var(--cyan-light), var(--violet-light));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.empty-state .step .step-text{font-size:12px;color:var(--text-muted);margin-top:8px}
+
+/* ═══════════ LAYOUTS ═══════════ */
+.panel-layout{display:flex;gap:32px;align-items:flex-start}
+.panel-main{flex:1;min-width:0}
+.panel-side{width:320px;flex-shrink:0;display:flex;flex-direction:column;gap:16px}
+
+/* ═══════════ INFO CARD ═══════════ */
+.info-card{
+  background:var(--glass-bg);border:1px solid var(--glass-border);
+  border-radius:var(--radius-xl);padding:20px 24px;
+  backdrop-filter:blur(12px);
+}
+.info-card .info-card-title{
+  font-family:var(--font-data);font-size:14px;font-weight:600;
+  color:var(--text-primary);margin-bottom:16px;
+  display:flex;align-items:center;gap:8px;
+  letter-spacing:0.04em;text-transform:uppercase;
+}
+
+/* ═══════════ DIMENSION BARS ═══════════ */
+.dim-item{display:flex;align-items:center;gap:12px;padding:7px 0}
+.dim-item .dim-icon{font-size:16px;flex-shrink:0;width:22px;text-align:center}
+.dim-item .dim-name{font-size:12px;color:var(--text-secondary);flex:1;min-width:0}
+.dim-item .dim-bar{
+  height:3px;background:var(--surface-3);border-radius:2px;
+  width:96px;flex-shrink:0;overflow:hidden;
+}
+.dim-item .dim-fill{
+  height:100%;
+  background:linear-gradient(90deg, var(--cyan), var(--violet));
+  border-radius:2px;transition:width 0.8s var(--ease-spring);
+}
+
+/* ═══════════ KNOWLEDGE GRAPH MINI ═══════════ */
+.kg-mini{display:flex;flex-wrap:wrap;gap:6px}
+.kg-mini .kg-node{
+  font-size:11px;padding:7px 12px;border-radius:20px;cursor:default;
+  border:1px solid var(--glass-border);
+  background:var(--surface-1);color:var(--text-muted);
+  transition:all var(--dur-fast) var(--ease-out);white-space:nowrap;
+}
+.kg-mini .kg-node:hover{
+  border-color:rgba(0,212,255,0.3);color:var(--cyan-light);
+  background:rgba(0,212,255,0.06);
+}
+.kg-mini .kg-node.core{
+  border-color:rgba(0,212,255,0.3);color:var(--cyan-light);
+  background:rgba(0,212,255,0.08);font-weight:600;
+}
+
+/* ═══════════ KG LIST ═══════════ */
+.kg-list{display:flex;flex-direction:column;gap:4px;max-height:260px;overflow-y:auto}
+.kg-list .kg-row{
+  display:flex;align-items:center;gap:10px;padding:7px 12px;
+  border-radius:var(--radius-sm);font-size:12px;cursor:pointer;
+  transition:all var(--dur-fast) var(--ease-out);
+}
+.kg-list .kg-row:hover{background:rgba(0,212,255,0.05)}
+.kg-list .kg-row .kg-id{
+  font-family:"SF Mono","Consolas",monospace;font-size:10px;
+  color:var(--text-muted);background:var(--surface-3);
+  padding:3px 8px;border-radius:3px;flex-shrink:0;
+}
+.kg-list .kg-row .kg-name{color:var(--text-secondary);flex:1}
+.kg-list .kg-row .kg-diff{font-size:10px;color:var(--amber);letter-spacing:0.05em}
+
+/* ═══════════ TEMPLATE GRID ═══════════ */
+.template-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.template-chip{
+  font-size:12px;padding:10px 12px;border:1px solid var(--glass-border);
+  border-radius:var(--radius-sm);
+  background:var(--surface-1);color:var(--text-muted);
+  cursor:pointer;transition:all var(--dur-fast) var(--ease-out);
+  text-align:center;font-family:var(--font-ui);
+}
+.template-chip:hover{
+  border-color:var(--cyan);color:var(--cyan-light);
+  background:rgba(0,212,255,0.06);
+  box-shadow:0 0 12px var(--cyan-glow);
+}
+
+/* ═══════════ HISTORY ═══════════ */
+.history-list{max-height:200px;overflow-y:auto;display:flex;flex-direction:column;gap:4px}
+.history-item{
+  font-size:12px;padding:10px 14px;border-radius:var(--radius-sm);
+  cursor:pointer;transition:all var(--dur-fast) var(--ease-out);
+  border:1px solid transparent;color:var(--text-muted);
+  display:flex;align-items:center;gap:8px;
+}
+.history-item:hover{
+  background:rgba(0,212,255,0.05);
+  border-color:var(--glass-border);color:var(--text-secondary);
+}
+.history-item .hist-icon{font-size:14px;flex-shrink:0}
+.history-item .hist-text{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.history-item .hist-time{font-size:10px;color:var(--text-dim);flex-shrink:0}
+
+/* ═══════════ TIP CARD ═══════════ */
+.tip-card{
+  background:linear-gradient(135deg, rgba(0,212,255,0.06), rgba(123,92,255,0.04));
+  border:1px solid rgba(0,212,255,0.2);
+  border-radius:var(--radius-xl);padding:18px 20px;
+  animation:borderGlow 4s ease-in-out infinite;
+}
+.tip-card .tip-title{
+  font-size:12px;font-weight:700;color:var(--cyan-light);
+  margin-bottom:10px;display:flex;align-items:center;gap:8px;
+  font-family:var(--font-data);text-transform:uppercase;letter-spacing:0.05em;
+}
+.tip-card .tip-text{
+  font-size:12px;color:var(--text-muted);line-height:1.9;
+}
+
+/* ═══════════ ACTION BAR ═══════════ */
+.action-bar{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+
+/* ═══════════ TOAST ═══════════ */
+.toast-container{position:fixed;top:28px;right:28px;z-index:100;display:flex;flex-direction:column;gap:10px}
+.toast{
+  padding:16px 24px;border-radius:var(--radius-lg);font-size:14px;font-weight:500;
+  box-shadow:0 16px 48px rgba(0,0,0,0.5);
+  animation:slideIn 0.35s var(--ease-spring);
+  display:flex;align-items:center;gap:12px;max-width:420px;
+  backdrop-filter:blur(24px);
+}
+.toast.success{
+  background:rgba(0,230,118,0.1);color:#a0f0c0;
+  border:1px solid rgba(0,230,118,0.2);
+}
+.toast.error{
+  background:rgba(255,61,90,0.1);color:#ffa0ad;
+  border:1px solid rgba(255,61,90,0.2);
+}
+.toast.info{
+  background:rgba(0,212,255,0.1);color:var(--cyan-light);
+  border:1px solid rgba(0,212,255,0.2);
+}
+
+/* ═══════════ PROGRESS BAR ═══════════ */
+.progress-bar{
+  height:3px;background:var(--surface-3);border-radius:2px;
+  overflow:hidden;margin:10px 0;
+}
+.progress-bar .progress-fill{
+  height:100%;
+  background:linear-gradient(90deg, var(--cyan), var(--violet));
+  border-radius:2px;transition:width 0.4s var(--ease-out);
+  box-shadow:0 0 8px var(--cyan-glow);
+}
+
+/* ═══════════ AGENT PIPELINE ═══════════ */
+.agent-pipeline{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:24px 0}
+.agent-stage{
+  display:flex;align-items:center;gap:8px;padding:12px 20px;
+  border-radius:var(--radius-lg);font-size:13px;
+  transition:all var(--dur) var(--ease-out);
+  border:1px solid var(--glass-border);
+  background:var(--surface-1);
+}
+.agent-stage.running{
+  background:rgba(0,212,255,0.08);
+  border-color:rgba(0,212,255,0.3);
+  box-shadow:0 0 20px var(--cyan-glow);
+  animation:pulse 1.5s ease infinite;
+}
+.agent-stage.done{
+  background:rgba(0,230,118,0.06);
+  border-color:rgba(0,230,118,0.25);color:var(--emerald);
+}
+.agent-stage.pending{opacity:0.35}
+.agent-stage .as-icon{font-size:16px}
+.agent-stage .as-name{font-weight:600;font-size:12px;font-family:var(--font-data);text-transform:uppercase;letter-spacing:0.04em}
+.agent-arrow{color:var(--text-dim);font-size:16px}
+
+/* ═══════════ DASHBOARD ═══════════ */
+.dashboard-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.dashboard-grid .card{height:fit-content}
+.radar-container{display:flex;justify-content:center;align-items:center;min-height:240px}
+.radar-container canvas{max-width:100%;max-height:280px}
+.circular-progress{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+.circular-progress svg{transform:rotate(-90deg)}
+.circular-progress .cp-text{text-align:center;margin-top:-12px}
+.circular-progress .cp-num{
+  font-family:var(--font-data);font-size:34px;font-weight:700;
+  background:linear-gradient(180deg, var(--cyan-light) 0%, var(--cyan) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.circular-progress .cp-lbl{font-size:11px;color:var(--text-muted);margin-top:4px;text-transform:uppercase;font-family:var(--font-data);letter-spacing:0.05em}
+.weakness-tags{display:flex;flex-wrap:wrap;gap:7px}
+.weakness-tag{
+  font-size:12px;padding:7px 15px;border-radius:20px;
+  background:rgba(255,61,90,0.08);color:#ff9ea8;
+  border:1px solid rgba(255,61,90,0.15);
+}
+.resource-reco-list{display:flex;flex-direction:column;gap:7px}
+.resource-reco-item{
+  display:flex;align-items:center;gap:12px;padding:14px 16px;
+  border-radius:var(--radius);border:1px solid var(--glass-border);
+  cursor:pointer;transition:all var(--dur-fast) var(--ease-out);
+}
+.resource-reco-item:hover{
+  border-color:rgba(0,212,255,0.3);
+  background:rgba(0,212,255,0.04);
+  box-shadow:0 4px 16px var(--cyan-glow);
+}
+.resource-reco-item .rr-icon{font-size:20px;flex-shrink:0}
+.resource-reco-item .rr-info{flex:1;min-width:0}
+.resource-reco-item .rr-title{font-size:13px;color:var(--text-primary);font-weight:500}
+.resource-reco-item .rr-meta{font-size:11px;color:var(--text-muted);margin-top:3px}
+.timeline{display:flex;flex-direction:column;gap:0;position:relative}
+.timeline::before{
+  content:'';position:absolute;left:12px;top:0;bottom:0;
+  width:1px;background:linear-gradient(180deg, var(--cyan), var(--violet), transparent);
+}
+.timeline-item{display:flex;gap:16px;padding:10px 0;position:relative}
+.timeline-item .tl-dot{
+  width:10px;height:10px;border-radius:50%;
+  background:var(--cyan);flex-shrink:0;margin-top:5px;z-index:1;
+  box-shadow:0 0 10px var(--cyan-glow);
+  border:2px solid var(--space-black);
+}
+.timeline-item .tl-content{font-size:12px;color:var(--text-muted);line-height:1.7}
+.timeline-item .tl-content strong{color:var(--text-secondary)}
+.timeline-item .tl-content .tl-time{font-size:10px;color:var(--text-dim)}
+
+/* ═══════════ SAFETY BADGE ═══════════ */
+.safety-badge{
+  display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:500;
+  padding:5px 14px;border-radius:12px;
+}
+.safety-badge.safe{
+  background:rgba(0,230,118,0.06);color:var(--emerald);
+  border:1px solid rgba(0,230,118,0.2);
+}
+.safety-badge.caution{
+  background:rgba(240,156,64,0.08);color:var(--amber-light);
+  border:1px solid rgba(240,156,64,0.2);
+}
+
+/* ═══════════ FOOTER ═══════════ */
+.app-footer{
+  text-align:center;padding:14px 28px;
+  border-top:1px solid var(--glass-border);
+  font-size:11px;color:var(--text-dim);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;
+}
+.app-footer a{color:var(--cyan);text-decoration:none;transition:color var(--dur-fast)}
+.app-footer a:hover{color:var(--cyan-light)}
+
+/* ═══════════ DIVIDERS ═══════════ */
+.section-divider{border:none;border-top:1px solid var(--glass-border);margin:6px 0}
+
+/* ═══════════ TUTOR SUGGESTIONS ═══════════ */
+.tutor-suggestions{
+  display:flex;flex-wrap:wrap;gap:7px;padding:14px 20px;
+  border-top:1px solid var(--glass-border);
+  background:rgba(0,0,0,0.15);
+}
+.tutor-suggestion{
+  font-size:12px;padding:8px 16px;border-radius:20px;
+  background:var(--surface-1);border:1px solid var(--glass-border);
+  color:var(--text-muted);cursor:pointer;
+  transition:all var(--dur-fast) var(--ease-out);white-space:nowrap;
+}
+.tutor-suggestion:hover{
+  border-color:var(--cyan);color:var(--cyan-light);
+  background:rgba(0,212,255,0.06);
+  box-shadow:0 0 12px var(--cyan-glow);
+}
+
+/* ═══════════ ASSESS HISTORY ═══════════ */
+.ah-list{display:flex;flex-direction:column;gap:5px;max-height:180px;overflow-y:auto}
+.ah-item{
+  display:flex;align-items:center;gap:12px;padding:10px 12px;
+  border-radius:var(--radius-sm);cursor:pointer;
+  transition:all var(--dur-fast) var(--ease-out);
+  border:1px solid transparent;
+}
+.ah-item:hover{background:rgba(0,212,255,0.05);border-color:var(--glass-border)}
+.ah-score{
+  font-family:var(--font-data);font-size:14px;font-weight:700;
+  padding:4px 10px;border-radius:5px;flex-shrink:0;min-width:48px;text-align:center;
+}
+.ah-score.high{background:rgba(0,230,118,0.1);color:var(--emerald)}
+.ah-score.mid{background:rgba(240,156,64,0.1);color:var(--amber-light)}
+.ah-score.low{background:rgba(255,61,90,0.1);color:#ff9ea8}
+.ah-info{flex:1;min-width:0}
+.ah-q{font-size:12px;color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ah-meta{font-size:10px;color:var(--text-dim);margin-top:3px}
+
+/* ═══════════ RESPONSIVE ═══════════ */
+@media(max-width:1200px){
+  .content{padding:32px 36px}
+  .panel-layout{flex-direction:column}
+  .panel-side{width:100%;flex-direction:row;flex-wrap:wrap}
+  .panel-side>*{flex:1;min-width:220px}
+  .gen-layout{flex-direction:column}
+  .gen-sidebar{width:100%}
+  .assess-layout{flex-direction:column}
+  .dashboard-grid{grid-template-columns:1fr}
+  .chat-messages{height:400px}
+  .chat-messages.tall{height:480px}
+}
+@media(max-width:768px){
+  nav{width:200px}
+  .content{padding:20px 24px}
+  .toolbar{padding:12px 16px;flex-wrap:wrap}
+  .panel-header h1{font-size:24px}
+  .chat-messages{height:340px}
+  .chat-messages.tall{height:400px}
+}
+</style>
+</head>
+<body>
+
+<!-- Toast -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- ═══════ NAVIGATION ═══════ -->
+<nav>
+  <div class="brand">
+    <div class="wordmark">
+      <div class="seal">砚</div>
+      学习智能体
+    </div>
+    <div class="subtitle">INKSTONE · 因材施教</div>
+  </div>
+
+  <div class="nav-links">
+    <a href="#" data-panel="path" class="active">
+      <span class="nav-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="3" r="1.5"/><circle cx="15" cy="11" r="1.5"/><circle cx="5" cy="17" r="1.5"/><line x1="10" y1="4.5" x2="14.2" y2="9.7"/><line x1="10" y1="4.5" x2="5.5" y2="15.5"/><line x1="14" y1="12" x2="6" y2="16"/></svg></span>
+      学习路径
+    </a>
+    <a href="#" data-panel="content">
+      <span class="nav-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 2h7.5l4 4v11a1 1 0 01-1 1H4.5a1 1 0 01-1-1V3a1 1 0 011-1z"/><path d="M12 2v4h4"/><line x1="6.5" y1="11" x2="13.5" y2="11"/><line x1="6.5" y1="14" x2="10.5" y2="14"/></svg></span>
+      内容生成
+    </a>
+    <a href="#" data-panel="tutor">
+      <span class="nav-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5h9a1 1 0 011 1v6a1 1 0 01-1 1H8l-3 3v-3H3a1 1 0 01-1-1v-6a1 1 0 011-1z"/><path d="M7.5 1.5h9a1 1 0 011 1v6a1 1 0 01-1 1H16" opacity="0.35"/></svg></span>
+      智能辅导
+    </a>
+    <a href="#" data-panel="assessment">
+      <span class="nav-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="2.5" y1="18" x2="17.5" y2="18"/><rect x="4.5" y="8" width="3" height="10" rx="0.6"/><rect x="9.5" y="3.5" width="3" height="14.5" rx="0.6"/><rect x="14.5" y="11" width="3" height="7" rx="0.6"/></svg></span>
+      学习评估
+    </a>
+    <div class="nav-divider"></div>
+    <a href="#" data-panel="dashboard">
+      <span class="nav-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="7" height="7" rx="1.2"/><rect x="11" y="2" width="7" height="7" rx="1.2"/><rect x="2" y="11" width="7" height="7" rx="1.2"/><rect x="11" y="11" width="7" height="7" rx="1.2"/></svg></span>
+      学习仪表盘
+    </a>
+  </div>
+
+  <div class="nav-footer">
+    <div class="conn-status" id="nav-status">
+      <span class="dot" id="nav-dot"></span>
+      <span id="nav-model">未连接</span>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════ MAIN ═══════ -->
+<main>
+  <div class="toolbar">
+    <select id="provider">
+      <option value="xinghuo">科大讯飞星火</option>
+      <option value="deepseek">DeepSeek</option>
+    </select>
+    <input type="password" id="apikey" placeholder="输入 API Key ...">
+    <button class="btn btn-connect" onclick="connect()">🔗 连接</button>
+    <span class="spacer"></span>
+    <span class="status-tag offline" id="status-tag">
+      <span class="status-dot offline"></span> 未连接
+    </span>
+  </div>
+
+  <div class="content">
+
+    <!-- ═══ Panel 1: PATH ═══ -->
+    <div class="panel active" id="panel-path">
+      <div class="panel-header">
+        <h1>个性化学习路径</h1>
+        <p>AI 通过自然对话了解你的学习特质，多智能体协同生成专属学习路径</p>
+      </div>
+
+      <div class="panel-layout">
+        <div class="panel-main">
+          <div id="path-empty">
+            <div class="card" style="text-align:center;padding:64px 52px">
+              <span class="empty-icon">
+                <svg width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="var(--cyan)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.6">
+                  <circle cx="28" cy="8" r="4"/><circle cx="44" cy="30" r="4"/><circle cx="12" cy="48" r="4"/>
+                  <line x1="28" y1="12" x2="42" y2="27"/><line x1="28" y1="12" x2="14" y2="45"/><line x1="42" y1="33" x2="15" y2="45"/>
+                </svg>
+              </span>
+              <h3>开启你的学习之旅</h3>
+              <p>点击下方按钮，AI 将通过多轮对话了解你的认知风格、学习偏好与目标，自动构建 8 维学习画像，并协调多智能体生成个性化学习路径。</p>
+              <div class="steps">
+                <div class="step"><div class="step-num">1</div><div class="step-text">对话构建画像</div></div>
+                <div class="step"><div class="step-num">2</div><div class="step-text">知识图谱分析</div></div>
+                <div class="step"><div class="step-num">3</div><div class="step-text">路径规划与审核</div></div>
+                <div class="step"><div class="step-num">4</div><div class="step-text">获得专属学习地图</div></div>
+              </div>
+              <button class="btn btn-primary btn-large" onclick="startChat()">✦ 生成学习路径</button>
+            </div>
+          </div>
+
+          <div id="path-chat" style="display:none">
+            <div id="chat-status-label" style="font-weight:600;color:var(--cyan-light);margin-bottom:14px;font-size:13px;font-family:var(--font-data);text-transform:uppercase;letter-spacing:0.05em"></div>
+            <div class="chat-container">
+              <div class="chat-messages" id="chat-messages"></div>
+              <div class="chat-input-row">
+                <input id="chat-input" placeholder="输入你的回复 ..." onkeydown="if(event.key==='Enter')sendMsg()">
+                <button class="btn btn-primary" onclick="sendMsg()">发送</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="path-agents" style="display:none">
+            <div class="card">
+              <div class="card-header">MULTI-AGENT PIPELINE</div>
+              <div id="agent-pipeline" class="agent-pipeline">
+                <div class="agent-stage pending" data-agent="planner"><span class="as-icon">◇</span><span class="as-name">规划师</span></div>
+                <span class="agent-arrow">→</span>
+                <div class="agent-stage pending" data-agent="reviewer"><span class="as-icon">◇</span><span class="as-name">审核员</span></div>
+                <span class="agent-arrow">→</span>
+                <div class="agent-stage pending" data-agent="resource"><span class="as-icon">◇</span><span class="as-name">资源官</span></div>
+              </div>
+              <div id="agent-detail" style="font-size:13px;color:var(--text-muted);margin-top:12px"></div>
+            </div>
+          </div>
+
+          <div id="path-result" style="display:none">
+            <div class="stats-row" id="path-stats"></div>
+            <div class="card"><div class="md" id="path-md"></div></div>
+            <div class="action-bar">
+              <button class="btn btn-outline" onclick="resetPath()">↻ 重新开始</button>
+              <button class="btn btn-outline" onclick="switchToPanel('dashboard')">→ 查看仪表盘</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-side" id="path-sidebar">
+          <div class="info-card">
+            <div class="info-card-title">KNOWLEDGE GRAPH</div>
+            <div class="kg-mini" id="kg-overview"></div>
+            <div style="margin-top:16px;display:flex;gap:14px;font-size:10px;color:var(--text-muted);font-family:var(--font-data);letter-spacing:0.04em">
+              <span><span class="kg-node core" style="font-size:10px;margin:0 4px 0 0;padding:4px 8px">CORE</span> 必修</span>
+              <span><span class="kg-node" style="font-size:10px;margin:0 4px 0 0;padding:4px 8px">OPT</span> 可选</span>
+            </div>
+          </div>
+          <div class="info-card" id="profile-preview-card" style="display:none">
+            <div class="info-card-title">LEARNER PROFILE</div>
+            <div id="profile-dims"></div>
+          </div>
+          <div class="tip-card" id="learning-tips">
+            <div class="tip-title">LEARNING TIPS</div>
+            <div class="tip-text" id="tip-text">高效学习从了解自己开始。完成画像构建后，AI 将为你定制最佳学习方案。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ Panel 2: CONTENT ═══ -->
+    <div class="panel" id="panel-content">
+      <div class="panel-header">
+        <h1>AI 内容生成</h1>
+        <p>多模态学习资源即时生成 · 适配你的学习画像 · 流式逐段输出</p>
+      </div>
+      <div class="gen-layout">
+        <div class="gen-sidebar">
+          <label>内容类型</label>
+          <select id="gen-type">
+            <option value="document">课程讲义</option>
+            <option value="exercises">练习题</option>
+            <option value="video_script">视频脚本</option>
+            <option value="mindmap">思维导图</option>
+            <option value="lab">代码实操</option>
+            <option value="extended">拓展阅读</option>
+          </select>
+          <label>知识点</label>
+          <input id="gen-topic" value="神经网络基础" placeholder="输入知识点...">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <label style="margin:0">难度</label>
+            <span id="diff-val" style="font-weight:700;color:var(--cyan-light);font-size:18px;font-family:var(--font-data)">3</span>
+          </div>
+          <input type="range" id="gen-diff" min="1" max="5" value="3"
+            oninput="document.getElementById('diff-val').textContent=this.value">
+          <label>额外要求</label>
+          <input id="gen-extra" placeholder="如: 多举例,适合初学者">
+          <button class="btn btn-primary" onclick="generateContentStream()" style="width:100%" id="gen-btn">◆ 流式生成</button>
+          <div class="progress-bar" id="gen-progress-bar" style="display:none">
+            <div class="progress-fill" id="gen-progress-fill" style="width:0%"></div>
+          </div>
+          <div id="gen-safety-badge" style="text-align:center;margin-top:6px"></div>
+
+          <hr class="section-divider">
+          <label style="margin-top:8px">快捷模板</label>
+          <div class="template-grid">
+            <div class="template-chip" onclick="applyTemplate('document','深度学习基础','3')">深度学习基础</div>
+            <div class="template-chip" onclick="applyTemplate('exercises','反向传播练习','3')">反向传播练习</div>
+            <div class="template-chip" onclick="applyTemplate('video_script','CNN原理讲解','2')">CNN原理讲解</div>
+            <div class="template-chip" onclick="applyTemplate('mindmap','机器学习概览','1')">机器学习概览</div>
+            <div class="template-chip" onclick="applyTemplate('lab','PyTorch入门','3')">PyTorch入门</div>
+            <div class="template-chip" onclick="applyTemplate('extended','GPT论文解读','5')">GPT论文解读</div>
+          </div>
+
+          <hr class="section-divider">
+          <label style="margin-top:8px">最近生成</label>
+          <div class="history-list" id="gen-history">
+            <div style="font-size:12px;color:var(--text-muted);padding:10px;text-align:center">暂无记录</div>
+          </div>
+        </div>
+
+        <div class="gen-result card" style="min-height:540px">
+          <div class="empty-state" style="padding:64px 48px" id="gen-empty">
+            <span class="empty-icon">
+              <svg width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="var(--violet)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.6">
+                <path d="M12 4h22l12 12v34a2 2 0 01-2 2H12a2 2 0 01-2-2V6a2 2 0 012-2z"/><path d="M34 4v12h12"/><line x1="16" y1="30" x2="40" y2="30"/><line x1="16" y1="38" x2="30" y2="38"/>
+              </svg>
+            </span>
+            <h3>选择类型与知识点</h3>
+            <p>左侧选择内容类型与知识点，可使用快捷模板快速填充，点击生成按钮即可获得个性化学习资料。支持流式输出，AI 将逐段生成内容。</p>
+            <div style="margin-top:28px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+              <span class="template-chip" style="font-size:13px;padding:12px 20px" onclick="applyTemplate('document','深度学习基础','3')">试试讲义模板</span>
+              <span class="template-chip" style="font-size:13px;padding:12px 20px" onclick="applyTemplate('exercises','CNN习题','2')">试试练习题</span>
+            </div>
+          </div>
+          <div class="md" id="gen-result" style="display:none"></div>
+          <div class="loading" id="gen-loading" style="display:none"><span class="ink-spinner"></span><span id="gen-loading-text">生成中 ...</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ Panel 3: TUTOR ═══ -->
+    <div class="panel" id="panel-tutor">
+      <div class="panel-header">
+        <h1>智能辅导</h1>
+        <p>即时答疑解惑 · 多模态讲解 · 针对性学习引导</p>
+      </div>
+      <div class="panel-layout">
+        <div class="panel-main">
+          <div class="chat-container">
+            <div class="chat-messages tall" id="tutor-messages">
+              <div class="chat-msg bot">
+                <div class="chat-avatar">砚</div>
+                <div class="chat-bubble">
+                  <strong style="color:var(--text-primary)">你好！我是你的AI学习辅导师</strong><br><br>
+                  <span style="font-size:13px;color:var(--text-muted)">我可以帮你：</span>
+                  <ul style="font-size:13px;color:var(--text-muted);margin:8px 0 0 16px;line-height:1.9">
+                    <li>解释复杂的概念和原理</li>
+                    <li>用图解、代码示例多角度讲解</li>
+                    <li>指出常见误区并提供练习建议</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="tutor-suggestions" id="tutor-suggestions">
+              <span class="tutor-suggestion" onclick="quickTutorAsk('什么是反向传播算法？')">反向传播算法</span>
+              <span class="tutor-suggestion" onclick="quickTutorAsk('卷积神经网络的工作原理是什么？')">CNN原理</span>
+              <span class="tutor-suggestion" onclick="quickTutorAsk('Transformer中的注意力机制如何理解？')">注意力机制</span>
+              <span class="tutor-suggestion" onclick="quickTutorAsk('过拟合是什么？如何防止？')">过拟合</span>
+              <span class="tutor-suggestion" onclick="quickTutorAsk('梯度下降和随机梯度下降有什么区别？')">梯度下降</span>
+            </div>
+            <div class="chat-input-row">
+              <input id="tutor-input" placeholder="输入你的问题 ..." onkeydown="if(event.key==='Enter')tutorAsk()">
+              <button class="btn btn-primary" onclick="tutorAsk()" id="tutor-send-btn">发送</button>
+              <button class="btn btn-outline btn-sm" onclick="clearTutorChat()">清屏</button>
+            </div>
+          </div>
+          <div class="action-bar" style="margin-top:10px">
+            <button class="btn btn-outline btn-sm" onclick="tutorGenerateExercise()">基于当前话题生成练习</button>
+          </div>
+        </div>
+
+        <div class="panel-side">
+          <div class="info-card">
+            <div class="info-card-title">CURRENT SESSION</div>
+            <div id="tutor-context" style="font-size:12px;color:var(--text-muted)">等待提问...</div>
+          </div>
+          <div class="tip-card">
+            <div class="tip-title">TIPS</div>
+            <div class="tip-text">
+              提出具体问题更容易得到精准解答。例如：<br>
+              "什么是LSTM中的遗忘门？"<br>
+              比"讲解RNN"更容易获得深入解答。
+            </div>
+          </div>
+          <div class="info-card" id="tutor-topic-card" style="display:none">
+            <div class="info-card-title">RELATED TOPICS</div>
+            <div id="tutor-related-topics" style="font-size:12px;color:var(--text-muted)"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ Panel 4: ASSESSMENT ═══ -->
+    <div class="panel" id="panel-assessment">
+      <div class="panel-header">
+        <h1>智能学习评估</h1>
+        <p>语义分析 · 多维度掌握度评估 · 个性化反馈</p>
+      </div>
+      <div class="assess-layout">
+        <div class="assess-form">
+          <label>试炼题目</label>
+          <textarea id="assess-q">什么是反向传播算法？简述其原理和步骤。</textarea>
+          <label>学生回答</label>
+          <textarea id="assess-a" placeholder="输入学生的回答 ..." style="height:110px"></textarea>
+          <div class="assess-actions">
+            <label style="white-space:nowrap;font-size:11px;color:var(--text-muted);font-family:var(--font-data);font-weight:600;letter-spacing:0.05em">NODE ID</label>
+            <input id="assess-nid" value="K10">
+            <button class="btn btn-primary" onclick="assess()">◆ 评估</button>
+            <button class="btn btn-outline btn-sm" onclick="document.getElementById('assess-a').value='反向传播算法通过链式法则从输出层向输入层逐层计算损失函数对每个参数的梯度，然后使用梯度下降更新参数。步骤包括前向传播、损失计算、反向梯度计算和权重更新。'">填入范例</button>
+          </div>
+
+          <hr class="section-divider" style="margin-top:10px">
+          <div style="margin-top:10px">
+            <label style="margin-bottom:12px;display:block;font-size:11px;font-weight:600;color:var(--text-muted);font-family:var(--font-data);letter-spacing:0.05em">NODE QUICK SEARCH</label>
+            <div class="kg-list" style="max-height:240px" id="assess-kg-list"></div>
+          </div>
+        </div>
+
+        <div class="assess-result card" style="min-height:380px;display:flex;flex-direction:column">
+          <div class="empty-state" style="padding:64px 48px;flex:1;display:flex;flex-direction:column;justify-content:center" id="assess-empty">
+            <span class="empty-icon">
+              <svg width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="var(--amber)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.6">
+                <line x1="6" y1="50" x2="50" y2="50"/><rect x="12" y="22" width="8" height="28" rx="1.5"/><rect x="26" y="10" width="8" height="40" rx="1.5"/><rect x="40" y="30" width="8" height="20" rx="1.5"/>
+              </svg>
+            </span>
+            <h3>提交答案</h3>
+            <p>输入学生回答，AI 将从正确性、完整性、深度等维度进行评估。左侧知识点速查可快速切换题目。</p>
+          </div>
+          <div class="md" id="assess-result" style="display:none"></div>
+          <div class="loading" id="assess-loading" style="display:none"><span class="ink-spinner"></span>分析中 ...</div>
+          <div style="margin-top:auto;padding-top:18px;border-top:1px solid var(--glass-border)" id="assess-history-section">
+            <label style="font-size:11px;color:var(--text-muted);margin-bottom:12px;display:flex;align-items:center;gap:8px;font-family:var(--font-data);font-weight:600;letter-spacing:0.04em">ASSESS HISTORY <span style="font-size:10px;font-weight:400">(点击可回顾)</span></label>
+            <div class="ah-list" id="assess-history-list">
+              <div style="font-size:12px;color:var(--text-muted);padding:10px;text-align:center">暂无评估记录</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ Panel 5: DASHBOARD ═══ -->
+    <div class="panel" id="panel-dashboard">
+      <div class="panel-header">
+        <h1>学习仪表盘</h1>
+        <p>学习进度总览 · 掌握度分析 · 个性化资源推送</p>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="card" style="text-align:center">
+          <div class="card-header">PROGRESS</div>
+          <div class="circular-progress">
+            <svg width="150" height="150" viewBox="0 0 150 150">
+              <defs>
+                <linearGradient id="cyanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color:var(--cyan-light)"/>
+                  <stop offset="100%" style="stop-color:var(--cyan)"/>
+                </linearGradient>
+              </defs>
+              <circle cx="75" cy="75" r="64" fill="none" stroke="var(--surface-3)" stroke-width="10"/>
+              <circle id="progress-circle" cx="75" cy="75" r="64" fill="none" stroke="url(#cyanGrad)" stroke-width="10"
+                stroke-dasharray="402" stroke-dashoffset="402" stroke-linecap="round"/>
+            </svg>
+            <div class="cp-text">
+              <div class="cp-num" id="progress-pct">0%</div>
+              <div class="cp-lbl" id="progress-detail">0/20 节点完成</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">MASTERY RADAR</div>
+          <div class="radar-container" id="radar-container">
+            <canvas id="radar-canvas" width="300" height="260"></canvas>
+          </div>
+          <div id="radar-empty" style="text-align:center;padding:36px;color:var(--text-muted);font-size:13px">
+            暂无评估数据，完成评估后显示掌握度雷达图
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">WEAK POINTS</div>
+          <div class="weakness-tags" id="weakness-tags">
+            <span style="font-size:13px;color:var(--text-muted)">完成画像后显示薄弱点</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">RECOMMENDATIONS</div>
+          <div class="resource-reco-list" id="resource-recos">
+            <span style="font-size:13px;color:var(--text-muted)">完成画像后获取推荐资源</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">AI SUGGESTIONS</div>
+          <div id="ai-suggestions" style="font-size:13px;color:var(--text-muted);line-height:1.9">
+            完成画像构建和评估后，AI 将提供个性化学习建议。
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">RECENT ACTIVITY</div>
+          <div class="timeline" id="activity-timeline">
+            <span style="font-size:13px;color:var(--text-muted)">暂无活动记录</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="app-footer">
+    <span>砚台 INKSTONE &copy; 2025</span>
+    <span>|</span>
+    <span>开源项目: <a href="https://github.com/markedjs/marked" target="_blank">marked.js</a> (MIT) · <a href="https://github.com/mermaid-js/mermaid" target="_blank">Mermaid</a> (MIT) · <a href="https://fastapi.tiangolo.com/" target="_blank">FastAPI</a> (MIT) · <a href="https://github.com/openai/openai-python" target="_blank">openai-python</a> (Apache 2.0)</span>
+  </div>
+</main>
+
+<script>
+// ═══════════ NAVIGATION ═══════════
+document.querySelectorAll('.nav-links a[data-panel]').forEach(a=>a.onclick=e=>{
+  e.preventDefault();
+  switchToPanel(a.dataset.panel);
+});
+function switchToPanel(name){
+  document.querySelectorAll('.nav-links a').forEach(x=>x.classList.remove('active'));
+  const navA = document.querySelector(`.nav-links a[data-panel="${name}"]`);
+  if(navA) navA.classList.add('active');
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  const panel = document.getElementById('panel-'+name);
+  if(panel){panel.classList.add('active');}
+  if(name==='dashboard') refreshDashboard();
+}
+
+let builtProfile=null,chatComplete=false;
+let tutorChatHistory=[];
+
+// ═══════════ TOAST ═══════════
+function toast(msg,type='info'){
+  const c=document.getElementById('toast-container');
+  const t=document.createElement('div');
+  t.className='toast '+type;
+  t.innerHTML=`<span>${type==='success'?'✓':type==='error'?'✕':'●'}</span> ${msg}`;
+  c.appendChild(t);
+  setTimeout(()=>{t.style.opacity='0';t.style.transition='opacity 0.3s';setTimeout(()=>t.remove(),300)},3500);
+}
+
+// ═══════════ CONNECTION ═══════════
+async function connect(){
+  const provider=document.getElementById('provider').value;
+  const key=document.getElementById('apikey').value.trim();
+  if(!key) return toast('请输入 API Key','error');
+  updateConnStatus('connecting');
+  try{
+    const r=await fetch('/api/connect',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({provider,api_key:key})});
+    const d=await r.json();
+    if(d.success){updateConnStatus('online',d.model);toast('已连接 '+d.model,'success')}
+    else{updateConnStatus('offline');toast(d.message,'error')}
+  }catch(e){updateConnStatus('offline');toast('连接失败','error')}
+}
+
+function updateConnStatus(state,model){
+  const tag=document.getElementById('status-tag');
+  const ndot=document.getElementById('nav-dot');
+  const nmodel=document.getElementById('nav-model');
+  if(state==='online'){
+    tag.className='status-tag online';
+    tag.innerHTML='<span class="status-dot online"></span> '+(model||'已连接');
+    ndot.className='dot online';nmodel.textContent=model||'已连接';
+    nmodel.style.color='var(--emerald)';
+  }else if(state==='connecting'){
+    tag.className='status-tag offline';tag.innerHTML='<span class="status-dot offline"></span> 验证中...';
+  }else{
+    tag.className='status-tag offline';tag.innerHTML='<span class="status-dot offline"></span> 未连接';
+    ndot.className='dot';nmodel.textContent='未连接';nmodel.style.color='';
+  }
+}
+function connected(){return document.getElementById('status-tag').classList.contains('online')}
+
+// ═══════════ PROFILE + PATH ═══════════
+async function startChat(){
+  if(!connected()) return toast('请先在顶部工具栏连接 AI 后端','error');
+  document.getElementById('path-empty').style.display='none';
+  document.getElementById('path-result').style.display='none';
+  document.getElementById('path-agents').style.display='none';
+  document.getElementById('path-chat').style.display='block';
+  document.getElementById('chat-messages').innerHTML='<div class="loading"><span class="ink-spinner"></span>连接中 ...</div>';
+  document.getElementById('chat-status-label').textContent='';
+  chatComplete=false;builtProfile=null;
+
+  const r=await fetch('/api/profile/start',{method:'POST'});
+  const d=await r.json();
+  document.getElementById('chat-messages').innerHTML='';
+  appendChat('chat-messages','bot',d.reply);
+  document.getElementById('chat-status-label').innerHTML='PROFILE · STAGE <strong>'+d.stage+'</strong>/'+d.total;
+}
+
+async function sendMsg(){
+  const input=document.getElementById('chat-input');
+  const msg=input.value.trim();
+  if(!msg||chatComplete) return;
+  appendChat('chat-messages','user',msg);input.value='';input.disabled=true;
+
+  const r=await fetch('/api/profile/respond',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:msg})});
+  const d=await r.json();
+  appendChat('chat-messages','bot',d.bot_reply);
+  document.getElementById('chat-status-label').innerHTML='PROFILE · STAGE <strong>'+d.stage+'</strong>/'+d.total_stages;
+  input.disabled=false;input.focus();
+
+  if(d.is_complete&&d.profile){
+    chatComplete=true;builtProfile=d.profile;
+    document.getElementById('chat-status-label').textContent='MULTI-AGENT PIPELINE RUNNING ...';
+    input.parentElement.style.display='none';
+    await generatePathStream();
+  }
+}
+
+async function generatePathStream(){
+  document.getElementById('path-agents').style.display='block';
+  const pipeline=document.getElementById('agent-pipeline');
+  const detail=document.getElementById('agent-detail');
+
+  pipeline.querySelectorAll('.agent-stage').forEach(s=>{s.className='agent-stage pending'});
+  detail.textContent='';
+
+  try{
+    const resp=await fetch('/api/path/generate-stream',{method:'POST'});
+    const reader=resp.body.getReader();
+    const decoder=new TextDecoder();
+    let buffer='';
+    let resultData=null;
+
+    while(true){
+      const{value,done}=await reader.read();
+      if(done) break;
+      buffer+=decoder.decode(value,{stream:true});
+      const lines=buffer.split('\n\n');
+      buffer=lines.pop()||'';
+      for(const line of lines){
+        if(!line.startsWith('data:')) continue;
+        const data=JSON.parse(line.slice(5).trim());
+
+        if(data.event==='agent_start'){
+          const stage=pipeline.querySelector(`[data-agent="${data.agent}"]`);
+          if(stage){stage.className='agent-stage running';detail.textContent=data.desc}
+        }else if(data.event==='agent_done'){
+          const stage=pipeline.querySelector(`[data-agent="${data.agent}"]`);
+          if(stage){stage.className='agent-stage done';detail.textContent=data.summary}
+        }else if(data.event==='pipeline_done'){
+          resultData=data;
+        }
+      }
+    }
+
+    if(resultData){
+      document.getElementById('path-chat').style.display='none';
+      document.getElementById('path-result').style.display='block';
+      renderPathResult(resultData);
+    }
+  }catch(e){
+    toast('流式加载失败，尝试同步方式','error');
+    const pr=await fetch('/api/path/generate',{method:'POST'});
+    const pd=await pr.json();
+    document.getElementById('path-chat').style.display='none';
+    document.getElementById('path-result').style.display='block';
+    renderPathResult(pd);
+  }
+}
+
+function appendChat(containerId,role,text){
+  const box=document.getElementById(containerId);
+  const div=document.createElement('div');
+  div.className='chat-msg '+(role==='user'?'user':'bot');
+  const avatarText=role==='user'?'◈':'砚';
+  div.innerHTML='<div class="chat-avatar">'+avatarText+'</div><div class="chat-bubble">'+md2html(text)+'</div>';
+  box.appendChild(div);
+  box.scrollTop=box.scrollHeight;
+}
+
+function renderPathResult(pd){
+  const p=pd.learning_path,res=pd.resources||{},rev=pd.llm_review||pd.review;
+  let html='';
+  [{l:'STEPS',v:p.total_steps},{l:'HOURS',v:p.total_hours+' h'},{l:'RESOURCES',v:(res.total||0)},{l:'REVIEWED',v:rev?'YES':'SKIP'}].forEach(s=>{
+    html+='<div class="stat-badge"><div class="stat-num">'+s.v+'</div><div class="stat-lbl">'+s.l+'</div></div>';
+  });
+  document.getElementById('path-stats').innerHTML=html;
+
+  let md='## PATH OVERVIEW\n\n';
+  const stages={};
+  p.steps.forEach(s=>stages[s.stage]=(stages[s.stage]||0)+1);
+  Object.entries(stages).forEach(([k,v])=>md+='- **'+k+'**: '+v+' steps\n');
+
+  if(rev){
+    md+='\n---\n## AI REVIEW\n\n> '+escapeMd(rev.overall_assessment||'')+'\n';
+    (rev.strengths||[]).forEach(s=>md+='- ✓ '+escapeMd(s)+'\n');
+    (rev.suggestions||[]).forEach(s=>md+='- ◆ '+escapeMd(s)+'\n');
+    (rev.issues||[]).forEach(i=>md+='- ⚠ '+escapeMd(i)+'\n');
+  }
+  md+='\n---\n## LEARNING PATH\n\n';
+  p.steps.forEach(s=>{
+    const stars='★'.repeat(s.difficulty)+'☆'.repeat(5-s.difficulty);
+    const reasons=s.reasons||[];
+    md+='### '+s.step+'. '+escapeMd(s.name)+'\n\n'+stars+' · '+escapeMd(s.stage)+' · '+s.estimated_hours+' h';
+    if(reasons.length) md+='\n\n*'+reasons.map(r=>escapeMd(r)).join(' | ')+'*';
+    md+='\n\n---\n\n';
+  });
+  document.getElementById('path-md').innerHTML=md2html(md);
+}
+
+function resetPath(){
+  document.getElementById('path-empty').style.display='block';
+  document.getElementById('path-chat').style.display='none';
+  document.getElementById('path-result').style.display='none';
+  document.getElementById('path-agents').style.display='none';
+  document.getElementById('chat-input').parentElement.style.display='flex';
+  document.getElementById('chat-input').disabled=false;
+  document.getElementById('chat-input').value='';
+  document.getElementById('chat-messages').innerHTML='';
+  chatComplete=false;builtProfile=null;
+}
+
+// ═══════════ CONTENT GENERATION ═══════════
+async function generateContentStream(){
+  if(!connected()) return toast('请先连接 AI','error');
+  const genBtn=document.getElementById('gen-btn');
+  genBtn.disabled=true;
+  document.getElementById('gen-empty').style.display='none';
+  document.getElementById('gen-result').style.display='block';
+  document.getElementById('gen-result').innerHTML='';
+  document.getElementById('gen-loading').style.display='block';
+  document.getElementById('gen-loading-text').textContent='正在连接 ...';
+  document.getElementById('gen-safety-badge').innerHTML='';
+  document.getElementById('gen-progress-bar').style.display='block';
+  document.getElementById('gen-progress-fill').style.width='0%';
+
+  const type=document.getElementById('gen-type').value;
+  const topic=document.getElementById('gen-topic').value;
+  const diff=parseInt(document.getElementById('gen-diff').value);
+  const extra=document.getElementById('gen-extra').value;
+
+  try{
+    const resp=await fetch('/api/content/generate-stream',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({content_type:type,topic,difficulty:diff,extra})
+    });
+    const reader=resp.body.getReader();
+    const decoder=new TextDecoder();
+    let buffer='',fullText='';
+
+    document.getElementById('gen-loading').style.display='none';
+
+    while(true){
+      const{value,done}=await reader.read();
+      if(done) break;
+      buffer+=decoder.decode(value,{stream:true});
+      const lines=buffer.split('\n\n');
+      buffer=lines.pop()||'';
+      for(const line of lines){
+        if(!line.startsWith('data:')) continue;
+        const data=JSON.parse(line.slice(5).trim());
+
+        if(data.event==='token'){
+          fullText+=data.text;
+          document.getElementById('gen-result').innerHTML=md2html(fullText);
+          document.getElementById('gen-progress-fill').style.width='60%';
+          document.getElementById('gen-result').scrollIntoView({behavior:'smooth',block:'end'});
+        }else if(data.event==='done'){
+          fullText=data.full_text||fullText;
+          document.getElementById('gen-result').innerHTML=md2html(fullText);
+          document.getElementById('gen-progress-fill').style.width='100%';
+          const safety=data.safety||{};
+          if(safety.safe){
+            document.getElementById('gen-safety-badge').innerHTML='<span class="safety-badge safe">✓ 内容安全检测通过</span>';
+          }else{
+            document.getElementById('gen-safety-badge').innerHTML='<span class="safety-badge caution">⚠ 内容已过滤</span>';
+          }
+        }else if(data.event==='error'){
+          document.getElementById('gen-result').innerHTML='<p style="color:var(--coral)">生成出错: '+escapeHtml(data.message)+'</p>';
+        }
+      }
+    }
+    addGenHistory(type,topic,diff,fullText);
+    setTimeout(()=>document.getElementById('gen-progress-bar').style.display='none',2000);
+  }catch(e){
+    toast('流式生成失败，请重试','error');
+  }
+  genBtn.disabled=false;
+}
+
+// ═══════════ TUTOR ═══════════
+async function tutorAsk(){
+  if(!connected()) return toast('请先连接 AI','error');
+  const input=document.getElementById('tutor-input');
+  const msg=input.value.trim();
+  if(!msg) return;
+  appendChat('tutor-messages','user',msg);
+  input.value='';input.disabled=true;
+  document.getElementById('tutor-send-btn').disabled=true;
+
+  tutorChatHistory.push({role:'user',content:msg});
+  updateTutorContext(msg);
+
+  const box=document.getElementById('tutor-messages');
+  const div=document.createElement('div');
+  div.className='chat-msg bot';
+  div.innerHTML='<div class="chat-avatar">砚</div><div class="chat-bubble" id="tutor-streaming-target"><span class="ink-spinner"></span> 思考中 ...</div>';
+  box.appendChild(div);
+  box.scrollTop=box.scrollHeight;
+
+  try{
+    const resp=await fetch('/api/tutor/stream',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({question:msg,topic:'',history:tutorChatHistory.slice(0,-1)})
+    });
+    const reader=resp.body.getReader();
+    const decoder=new TextDecoder();
+    let buffer='',fullText='';
+    const target=document.getElementById('tutor-streaming-target');
+
+    while(true){
+      const{value,done}=await reader.read();
+      if(done) break;
+      buffer+=decoder.decode(value,{stream:true});
+      const lines=buffer.split('\n\n');
+      buffer=lines.pop()||'';
+      for(const line of lines){
+        if(!line.startsWith('data:')) continue;
+        const data=JSON.parse(line.slice(5).trim());
+        if(data.event==='token'){
+          fullText+=data.text;
+          target.innerHTML=md2html(fullText);
+          box.scrollTop=box.scrollHeight;
+        }else if(data.event==='done'){
+          fullText=data.full_text||fullText;
+          target.innerHTML=md2html(fullText);
+          target.removeAttribute('id');
+          runMermaidInElement(target);
+        }else if(data.event==='error'){
+          target.innerHTML='<span style="color:var(--coral)">抱歉，请求出错了: '+escapeHtml(data.message)+'</span>';
+        }
+      }
+    }
+    tutorChatHistory.push({role:'assistant',content:fullText||'回答生成失败'});
+  }catch(e){
+    const target=document.getElementById('tutor-streaming-target');
+    if(target) target.innerHTML='<span style="color:var(--coral)">网络错误，请重试</span>';
+  }
+
+  input.disabled=false;
+  document.getElementById('tutor-send-btn').disabled=false;
+  input.focus();
+}
+
+function quickTutorAsk(q){
+  document.getElementById('tutor-input').value=q;
+  tutorAsk();
+}
+
+function clearTutorChat(){
+  document.getElementById('tutor-messages').innerHTML='<div class="chat-msg bot"><div class="chat-avatar">砚</div><div class="chat-bubble"><strong style="color:var(--text-primary)">已清屏，有什么可以帮你的？</strong></div></div>';
+  tutorChatHistory=[];
+  document.getElementById('tutor-context').textContent='等待提问...';
+}
+
+function updateTutorContext(msg){
+  document.getElementById('tutor-context').innerHTML='<span style="font-weight:600;color:var(--text-secondary)">最近问题:</span> '+escapeHtml(msg.substring(0,60))+(msg.length>60?'...':'');
+}
+
+function tutorGenerateExercise(){
+  const lastUserMsg = [...tutorChatHistory].reverse().find(h=>h.role==='user');
+  if(!lastUserMsg) return toast('请先提问','info');
+  const q='请基于以下话题生成一套练习题（3道选择+2道简答+1道编程）:\n'+lastUserMsg.content;
+  document.getElementById('tutor-input').value=q;
+  tutorAsk();
+}
+
+// ═══════════ ASSESSMENT ═══════════
+async function assess(){
+  if(!connected()) return toast('请先连接 AI','error');
+  document.getElementById('assess-empty').style.display='none';
+  document.getElementById('assess-result').style.display='none';
+  document.getElementById('assess-loading').style.display='block';
+  const r=await fetch('/api/assessment/evaluate',{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({
+      question:document.getElementById('assess-q').value,
+      answer:document.getElementById('assess-a').value,
+      node_id:document.getElementById('assess-nid').value
+    })
+  });
+  const d=await r.json();
+  document.getElementById('assess-loading').style.display='none';
+  document.getElementById('assess-result').style.display='block';
+
+  const emoji={mastered:'✓✓',proficient:'✓',developing:'◇',weak:'✕'}[d.mastery_level]||'--';
+  const label={mastered:'已掌握',proficient:'基本掌握',developing:'部分掌握',weak:'未掌握'}[d.mastery_level]||'--';
+  let md='# '+emoji+' '+label+'\n\n**综合掌握度: '+d.score_percent+'%**\n\n## 反馈\n\n'+escapeMd(d.feedback||'')+'\n';
+  if(d.suggestion) md+='\n## 建议\n\n'+escapeMd(d.suggestion)+'\n';
+  if(d.key_misconceptions&&d.key_misconceptions.length){md+='\n## 发现的误解\n\n';d.key_misconceptions.forEach(m=>md+='- '+escapeMd(m)+'\n')}
+  if(d.correct_answer_suggestion) md+='\n## 参考答案要点\n\n'+escapeMd(d.correct_answer_suggestion)+'\n';
+  document.getElementById('assess-result').innerHTML=md2html(md);
+}
+
+// ═══════════ DASHBOARD ═══════════
+function refreshDashboard(){
+  const assessHistory=loadHistory('assess');
+  const profile=builtProfile||{};
+
+  const totalNodes=20,completedNodes=(profile.completed_nodes||[]).length;
+  const pct=totalNodes>0?Math.round(completedNodes/totalNodes*100):0;
+  document.getElementById('progress-pct').textContent=pct+'%';
+  document.getElementById('progress-detail').textContent=completedNodes+'/'+totalNodes+' 节点完成';
+  const circle=document.getElementById('progress-circle');
+  const circum=402;
+  circle.setAttribute('stroke-dashoffset',circum-(circum*pct/100));
+
+  drawRadar(assessHistory,profile);
+
+  const weakEl=document.getElementById('weakness-tags');
+  const weakPoints=profile.weak_points||[];
+  if(weakPoints.length){
+    weakEl.innerHTML=weakPoints.map(w=>'<span class="weakness-tag">'+escapeHtml(w)+'</span>').join('');
+  }else{
+    weakEl.innerHTML='<span style="font-size:13px;color:var(--text-muted)">完成画像后显示薄弱点</span>';
+  }
+
+  const recoEl=document.getElementById('resource-recos');
+  if(profile.cognitive_style){
+    const recos=[
+      {icon:'◇',title:'课程讲义: '+((profile.interests||[])[0]||'基础知识'),meta:'匹配你的'+profile.cognitive_style+'学习风格'},
+      {icon:'◇',title:'针对性练习题',meta:'覆盖薄弱环节'},
+      {icon:'◇',title:'知识体系思维导图',meta:'全局视角梳理'},
+      {icon:'◇',title:'动手实操项目',meta:'适合'+profile.learning_pace+'节奏'},
+    ];
+    recoEl.innerHTML=recos.map(r=>'<div class="resource-reco-item"><span class="rr-icon">'+r.icon+'</span><div class="rr-info"><div class="rr-title">'+r.title+'</div><div class="rr-meta">'+r.meta+'</div></div></div>').join('');
+  }else{
+    recoEl.innerHTML='<span style="font-size:13px;color:var(--text-muted)">完成画像后获取推荐资源</span>';
+  }
+
+  const sugEl=document.getElementById('ai-suggestions');
+  if(profile.cognitive_style){
+    const scores=assessHistory.map(h=>h.score).filter(Boolean);
+    const avgScore=scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length):0;
+    let sug='<p>◆ 根据你的<strong style="color:var(--text-primary)">'+profile.cognitive_style+'</strong>学习风格，推荐使用图表和视频资源辅助理解。</p>';
+    if(avgScore>0) sug+='<p>◆ 近期评估平均得分 <strong style="color:var(--cyan-light)">'+avgScore+'%</strong>，'+(avgScore>=80?'表现优秀！可尝试更高难度内容。':avgScore>=50?'继续努力，关注薄弱环节练习。':'建议加强基础概念的学习。')+'</p>';
+    if(profile.weakness_pattern&&profile.weakness_pattern.length) sug+='<p>⚠ 注意避免: '+profile.weakness_pattern.map(escapeHtml).join('、')+'</p>';
+    sugEl.innerHTML=sug;
+  }
+
+  const timelineEl=document.getElementById('activity-timeline');
+  const activities=[];
+  if(builtProfile) activities.push({time:'刚刚',text:'完成了<strong>学习画像</strong>构建'});
+  assessHistory.slice(0,3).forEach(h=>{
+    activities.push({time:h.time||'',text:'评估了 <strong>'+escapeHtml(h.q||'')+'</strong>，得分 '+h.score+'%'});
+  });
+  if(loadHistory('gen').length>0) activities.push({time:loadHistory('gen')[0].time||'',text:'生成了 <strong>'+escapeHtml(loadHistory('gen')[0].topic||'')+'</strong> 学习资料'});
+  if(activities.length){
+    timelineEl.innerHTML=activities.map(a=>'<div class="timeline-item"><div class="tl-dot"></div><div class="tl-content">'+a.text+'<div class="tl-time">'+a.time+'</div></div></div>').join('');
+  }else{
+    timelineEl.innerHTML='<span style="font-size:13px;color:var(--text-muted)">暂无活动记录</span>';
+  }
+}
+
+function drawRadar(assessHistory,profile){
+  const canvas=document.getElementById('radar-canvas');
+  const empty=document.getElementById('radar-empty');
+  if(!profile.cognitive_style){
+    canvas.style.display='none';empty.style.display='block';return;
+  }
+  canvas.style.display='block';empty.style.display='none';
+
+  const ctx=canvas.getContext('2d');
+  const w=canvas.width,h=canvas.height;
+  ctx.clearRect(0,0,w,h);
+
+  const dims=['基础知识','核心算法','应用实践','前沿探索'];
+  const scores=[60,40,30,20];
+  const cx=w/2,cy=h/2,r=Math.min(cx,cy)-30;
+
+  for(let i=1;i<=4;i++){
+    ctx.beginPath();
+    for(let j=0;j<dims.length;j++){
+      const angle=(Math.PI*2*j/dims.length)-Math.PI/2;
+      const x=cx+Math.cos(angle)*r*i/4;
+      const y=cy+Math.sin(angle)*r*i/4;
+      j===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+    }
+    ctx.closePath();
+    ctx.strokeStyle='rgba(255,255,255,0.05)';ctx.stroke();
+  }
+
+  for(let j=0;j<dims.length;j++){
+    const angle=(Math.PI*2*j/dims.length)-Math.PI/2;
+    ctx.beginPath();
+    ctx.moveTo(cx,cy);
+    ctx.lineTo(cx+Math.cos(angle)*r,cy+Math.sin(angle)*r);
+    ctx.strokeStyle='rgba(255,255,255,0.05)';ctx.stroke();
+
+    const lx=cx+Math.cos(angle)*(r+18);
+    const ly=cy+Math.sin(angle)*(r+18);
+    ctx.fillStyle='#9ca0b4';ctx.font='12px "Noto Sans SC"';
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText(dims[j],lx,ly);
+  }
+
+  ctx.beginPath();
+  for(let j=0;j<dims.length;j++){
+    const angle=(Math.PI*2*j/dims.length)-Math.PI/2;
+    const val=scores[j]/100;
+    const x=cx+Math.cos(angle)*r*val;
+    const y=cy+Math.sin(angle)*r*val;
+    j===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+    ctx.fillStyle='#00d4ff';ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);ctx.fill();
+  }
+  ctx.closePath();
+  ctx.fillStyle='rgba(0,212,255,0.1)';ctx.fill();
+  ctx.strokeStyle='rgba(0,212,255,0.5)';ctx.lineWidth=1.5;ctx.stroke();
+}
+
+// ═══════════ UTILITIES ═══════════
+function escapeHtml(t){return(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function escapeMd(t){return escapeHtml(t||'')}
+
+function md2html(t){
+  if(!t) return '';
+  let rendered='';
+  try{
+    rendered=marked.parse(t);
+  }catch(e){
+    rendered=escapeHtml(t).replace(/\n/g,'<br>');
+  }
+  rendered=rendered.replace(/<pre><code class="language-mermaid">([\s\S]*?)<\/code><\/pre>/g,
+    '<div class="mermaid">$1</div>');
+  return rendered;
+}
+
+function runMermaidInElement(el){
+  el.querySelectorAll('.mermaid').forEach(async(m)=>{
+    try{
+      const id='mermaid-'+Math.random().toString(36).slice(2,8);
+      m.setAttribute('id',id);
+      const{svg}=await mermaid.render(id+'-svg',m.textContent);
+      m.innerHTML=svg;
+    }catch(e){}
+  });
+}
+
+// ═══════════ TEMPLATES ═══════════
+function applyTemplate(type,topic,diff){
+  document.getElementById('gen-type').value=type;
+  document.getElementById('gen-topic').value=topic;
+  document.getElementById('gen-diff').value=diff;
+  document.getElementById('diff-val').textContent=diff;
+}
+
+// ═══════════ HISTORY ═══════════
+function loadHistory(key){try{return JSON.parse(localStorage.getItem('inkstone_'+key)||'[]')}catch(e){return[]}}
+function saveHistory(key,data){try{localStorage.setItem('inkstone_'+key,JSON.stringify(data))}catch(e){}}
+
+function addGenHistory(type,topic,diff,content){
+  const types={document:'课程讲义',exercises:'练习题',video_script:'视频脚本',mindmap:'思维导图',lab:'代码实操',extended:'拓展阅读'};
+  const h=loadHistory('gen');
+  h.unshift({type:types[type]||type,typeKey:type,topic,diff,content:content.substring(0,200),time:new Date().toLocaleString('zh-CN')});
+  if(h.length>20) h.length=20;
+  saveHistory('gen',h);
+  renderGenHistory();
+}
+
+function renderGenHistory(){
+  const h=loadHistory('gen');
+  const el=document.getElementById('gen-history');
+  if(!h.length){el.innerHTML='<div style="font-size:12px;color:var(--text-muted);padding:10px;text-align:center">暂无记录</div>';return}
+  el.innerHTML=h.map((item,i)=>'<div class="history-item" onclick="loadGenHistoryItem('+i+')" title="点击加载此记录">'+
+    '<span class="hist-icon">'+item.type.substring(0,2)+'</span>'+
+    '<span class="hist-text">'+escapeHtml(item.topic)+' · '+item.type+'</span>'+
+    '<span class="hist-time">'+item.time.substring(5,16)+'</span>'+
+  '</div>').join('');
+}
+
+function loadGenHistoryItem(i){
+  const h=loadHistory('gen');
+  const item=h[i];
+  if(!item) return;
+  applyTemplate(item.typeKey,item.topic,item.diff);
+}
+
+function addAssessHistory(q,a,nodeId,result){
+  const h=loadHistory('assess');
+  h.unshift({q:q.substring(0,50),a:a.substring(0,50),nodeId,score:result.score_percent,level:result.mastery_level,time:new Date().toLocaleString('zh-CN')});
+  if(h.length>15) h.length=15;
+  saveHistory('assess',h);
+  renderAssessHistory();
+}
+
+function renderAssessHistory(){
+  const h=loadHistory('assess');
+  const el=document.getElementById('assess-history-list');
+  if(!h.length){el.innerHTML='<div style="font-size:12px;color:var(--text-muted);padding:10px;text-align:center">暂无评估记录</div>';return}
+  const labels={mastered:'已掌握',proficient:'基本掌握',developing:'部分掌握',weak:'未掌握'};
+  el.innerHTML=h.map(item=>{
+    const cls=item.score>=80?'high':item.score>=50?'mid':'low';
+    return '<div class="ah-item">'+
+      '<span class="ah-score '+cls+'">'+item.score+'%</span>'+
+      '<div class="ah-info"><div class="ah-q">'+escapeHtml(item.q)+'</div><div class="ah-meta">'+item.nodeId+' · '+(labels[item.level]||item.level)+' · '+item.time.substring(5,16)+'</div></div>'+
+    '</div>';
+  }).join('');
+}
+
+// ═══════════ PROFILE PREVIEW ═══════════
+function renderProfilePreview(profile){
+  const card=document.getElementById('profile-preview-card');
+  if(!profile){card.style.display='none';return}
+  card.style.display='block';
+  const dims=[
+    {key:'major',icon:'◆',label:'专业背景'},
+    {key:'cognitive_style',icon:'◆',label:'认知风格'},
+    {key:'learning_pace',icon:'◆',label:'学习节奏'},
+    {key:'goal_orientation',icon:'◆',label:'学习目标'},
+    {key:'attention_span',icon:'◆',label:'注意时长'},
+    {key:'available_hours_per_week',icon:'◆',label:'周学时'},
+  ];
+  const levels={high:90,medium:65,low:35,快速:80,中等:55,'细致深入':35,细致:35};
+  let html='';
+  dims.forEach(d=>{
+    const v=profile[d.key]||'';
+    let pct=50;
+    if(typeof v==='number') pct=Math.min(100,Math.round(v/60*100));
+    else if(levels[v]) pct=levels[v];
+    html+='<div class="dim-item"><span class="dim-icon">'+d.icon+'</span><span class="dim-name">'+d.label+'</span>'+
+      '<div class="dim-bar"><div class="dim-fill" style="width:'+pct+'%"></div></div></div>';
+  });
+  document.getElementById('profile-dims').innerHTML=html;
+}
+
+// ═══════════ KG OVERVIEW ═══════════
+function renderKgOverview(){
+  const nodes=[
+    {id:'K1',name:'人工智能概述',core:true},{id:'K2',name:'线性代数',core:false},
+    {id:'K3',name:'概率统计',core:false},{id:'K4',name:'Python基础',core:false},
+    {id:'K5',name:'搜索算法',core:true},{id:'K6',name:'机器学习基础',core:true},
+    {id:'K7',name:'回归模型',core:false},{id:'K8',name:'决策树',core:false},
+    {id:'K9',name:'SVM',core:false},{id:'K10',name:'神经网络基础',core:true},
+    {id:'K11',name:'PyTorch',core:false},{id:'K12',name:'CNN',core:false},
+    {id:'K13',name:'RNN/LSTM',core:false},{id:'K14',name:'Transformer',core:true},
+    {id:'K15',name:'计算机视觉',core:false},{id:'K16',name:'NLP',core:false},
+    {id:'K17',name:'强化学习',core:false},{id:'K18',name:'GAN',core:false},
+    {id:'K19',name:'LLM与提示工程',core:true},{id:'K20',name:'AI伦理',core:false},
+  ];
+  document.getElementById('kg-overview').innerHTML=nodes.map(n=>
+    '<span class="kg-node'+(n.core?' core':'')+'">'+n.id+' '+n.name+'</span>'
+  ).join('');
+}
+
+// ═══════════ ASSESS KG LIST ═══════════
+function renderAssessKgList(){
+  const items=[
+    {id:'K1',name:'人工智能概述',diff:2,q:'什么是人工智能？简述其发展历程和主要应用领域。'},
+    {id:'K2',name:'机器学习基础',diff:3,q:'什么是机器学习？简述监督学习与无监督学习的区别。'},
+    {id:'K5',name:'深度学习',diff:4,q:'什么是深度学习？它与传统机器学习有何不同？'},
+    {id:'K8',name:'Transformer',diff:5,q:'请解释Transformer架构中自注意力机制的原理。'},
+    {id:'K10',name:'神经网络基础',diff:4,q:'什么是反向传播算法？简述其原理和步骤。'},
+    {id:'K3',name:'监督学习',diff:3,q:'简述决策树、SVM、KNN三种监督学习算法的原理与适用场景。'},
+    {id:'K6',name:'CNN',diff:4,q:'请解释卷积神经网络中卷积层和池化层的作用。'},
+  ];
+  const el=document.getElementById('assess-kg-list');
+  el.innerHTML=items.map(i=>{
+    const stars='★'.repeat(i.diff)+'☆'.repeat(5-i.diff);
+    return '<div class="kg-row" onclick="document.getElementById(\'assess-nid\').value=\''+i.id+'\';document.getElementById(\'assess-q\').value=\''+i.q+'\'" title="点击加载此题">'+
+      '<span class="kg-id">'+i.id+'</span><span class="kg-name">'+i.name+'</span><span class="kg-diff">'+stars+'</span></div>';
+  }).join('');
+}
+
+// ═══════════ TIP ROTATION ═══════════
+(function(){
+  const tips=[
+    '间隔重复是长期记忆的关键。每天花15分钟复习比一次性学习2小时更有效。',
+    '费曼技巧：尝试用最简单的语言解释一个概念给你自己听。如果卡住了，那就是你需要加强的地方。',
+    '番茄工作法：25分钟专注学习 + 5分钟休息。每4个番茄钟后休息15-30分钟。',
+    '主动学习比被动阅读更有效。做练习题、参与讨论、动手实践能显著提高知识留存率。',
+    '建立知识关联：将新知识与已有知识建立联系，能帮助大脑更牢固地存储信息。',
+    '学习的最高境界是"教"——如果你能教会别人某个概念，说明你真正掌握了它。',
+    '艾宾浩斯遗忘曲线告诉我们：学习后20分钟就会遗忘42%，1小时后遗忘56%。及时复习至关重要。',
+    '设定SMART目标：具体、可衡量、可实现、相关、有时限。',
+    '深度学习之父Hinton建议：先理解直觉，再深入数学。不要一开始就陷入公式。',
+    '交叉学习不同但相关的主题，比长时间专攻一个主题更有利于知识的灵活应用。',
+  ];
+  let idx=Math.floor(Math.random()*tips.length);
+  const el=document.getElementById('tip-text');
+  if(el) el.textContent=tips[idx];
+  setInterval(()=>{idx=(idx+1)%tips.length;if(el)el.textContent=tips[idx]},30000);
+})();
+
+// ═══════════ PATCHES ═══════════
+const origAssess=assess;
+assess=async function(){
+  const q=document.getElementById('assess-q').value;
+  const a=document.getElementById('assess-a').value;
+  const nid=document.getElementById('assess-nid').value;
+  await origAssess();
+  const resultEl=document.getElementById('assess-result');
+  if(resultEl.style.display!=='none'){
+    const text=resultEl.textContent||'';
+    const scoreMatch=text.match(/(\d+)%/);
+    const score=scoreMatch?parseInt(scoreMatch[1]):50;
+    const levelMatch=text.match(/(已掌握|基本掌握|部分掌握|未掌握)/);
+    const levelMap={'已掌握':'mastered','基本掌握':'proficient','部分掌握':'developing','未掌握':'weak'};
+    addAssessHistory(q,a,nid,{score_percent:score,mastery_level:levelMap[levelMatch?levelMatch[1]:'']||'developing'});
+  }
+};
+
+const origRenderPathResult=renderPathResult;
+renderPathResult=function(pd){
+  origRenderPathResult(pd);
+  if(builtProfile) renderProfilePreview(builtProfile);
+  const tipEl=document.getElementById('tip-text');
+  if(tipEl) tipEl.textContent='路径已生成！建议按照难度递增顺序学习，遇到困难时使用辅导功能获取帮助。';
+};
+
+// ═══════════ INIT ═══════════
+renderGenHistory();
+renderAssessHistory();
+renderKgOverview();
+renderAssessKgList();
+
+(async function(){
+  try{const r=await fetch('/api/status');const d=await r.json();if(d.connected) updateConnStatus('online',d.model)}catch(e){}
+})();
+</script>
+</body>
+</html>
